@@ -118,7 +118,7 @@
                     <!-- CLÉRIGO -->
                     <div class="col-12 col-md-4">
                         <button type="button" class="card personaje-card w-100" data-personaje="guerrero" aria-pressed="false">
-                            
+
                             <img src="img/personajes/cala.png" class="card-img-top" alt="Ilustración de la clérigo, Cala">
 
                             <div class="card-body">
@@ -144,10 +144,100 @@
                     </div>
                 </div>
                 <button type="button" id="comenzarJuego">Comenzar el combate!</button>
-        </section>
+            </section>
 
-        <!--SECCIÓN 3: COMBATE-->
-        <!-- Acá va todo lo que se relacionac con el juego en sí. Esta sección se aparece al apretar el boton de 'comenzar el combate!'-->
+            <!--SECCIÓN TRES: COMBATE-->
+            <!-- Acá va todo lo que se relacionac con el juego en sí. Esta sección se aparece al apretar el boton de 'comenzar el combate!'-->
+
+            <section id="zonaCombate">
+
+                <h2>Nivel: <span id="nivelNumero"></span></h2>
+                
+                <!-- ZONA DE COMBATE: aca van las imágenes del jugador y enemigo, con su titulo/nombre y la vida maxima y restante -->
+                <div class="row g-4">
+
+                    <!-- PERSONAJE DEL JUGADOR -->
+                    <article id="panelJugador" class="col-12 col-md-6">
+
+                        <h3 id="nombreJugador"></h3>
+
+                        <img id="imagenJugador" src="" alt="">
+
+                        <p>Vida: <span id="vidaJugador"></span></p>
+
+                    </article>
+
+                    <!-- MONSTRUO -->
+                    <article class="col-12 col-md-6" id="panelEnemigo">
+
+                        <h3 id="nombreEnemigo"></h3>
+
+                        <img id="imagenEnemigo" src="" alt="">
+
+                        <p>Vida: <span id="vidaEnemigo"></span></p>
+
+                    </article>
+                </div>
+
+                <!-- ACCIONES DEL JUGADOR -->
+                <div id="accionesJugador">
+
+                    <h3><!-- Título de las acciones --></h3>
+
+                    <button type="button" id="ataqueBasico" class="btn btn-primary">
+                        Atacar
+                    </button>
+
+                    <button type="button" id="habilidadEspecial" class="btn btn-primary">
+                        <!-- JavaScript cambiará el nombre según el personaje -->
+                    </button>
+
+                    <!-- OBJETOS DISPONIBLES -->
+                    <div id="objetosDisponibles">
+
+                        <!-- JavaScript creará aquí los botones de los objetos obtenidos -->
+
+                    </div>
+
+                </div>
+
+                <!-- MENSAJE DEL COMBATE -->
+                 <!--narración de la utlima acción realizada, el daño recibido, etc.-->
+                <section id="registroCombate" aria-live="polite">
+
+                    <p id="mensajeCombate">
+                        <!-- JavaScript mostrará aquí el resultado de la última acción -->
+                    </p>
+
+                </section>
+            </section>
+
+            <!-- SECCION CUATRO: RECOMPENSAS -->
+            <section id="zonaRecompensas">
+
+                <h2>Felicidades pasaste el nivel! Elige una recompensa:</h2>
+
+                <!-- JavaScript mostrará las recompensas disponibles -->
+
+                <div id="opcionesRecompensas" class="row g-4">
+
+                </div>
+
+            </section>
+
+
+            <!-- SECCION 5: RESULTADO DEL JUEGO -->
+            <section id="resultadoJuego">
+
+                <h2 id="tituloResultado"></h2>
+
+                <p id="mensajeResultado"></p>
+
+                <button type="button" id="reiniciarJuego" class="btn btn-primary">
+                    Volver a jugar
+                </button>
+
+            </section>
         </main>
 
         <footer>

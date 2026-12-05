@@ -174,11 +174,18 @@ async function cargarEnemigo() {
 
     ataqueBasico.disabled = true;
 
-    //la API ya clasifica las bestias por rangos de dificultad asi que los correspondo con los niveles del juego
+    ////Según el nivel cambia la cantidad de vida que tiene el enemigo, entonces determino ese rango
+    const vidaPorNivel = {
+        1: {minimo: 20, maximo: 30},
+        2: {minimo: 40, maximo: 60},
+        3: {minimo: 80, maximo: 100},
+    };
+
+    //Como la API tiene un sistema de dificultades propios lo utilizo para que las criaturas que se muestren sean pertinentes al nivel en el que estamos (por ejemplo, que no aparezca un dragon con 20 de vida en el nivel uno). Es una regla para mantener la coherencia con el juego y no tanto para la funcionalidad.
     const dificultadPorNivel = {
         1: 0.25,
         2: 0.5,
-        3: 1,
+        3: 1
     };
 
     // Aplico cada dificultad a cada uno de los niveles (1: 0.25 y asi)
@@ -218,8 +225,15 @@ async function cargarEnemigo() {
     enemigoActual = await respuestaMonstruo.json();
 
     // Guardo y muestro los datos del enemigo en el HTML
-    vidaActualEnemigo = enemigoActual.hit_points;
+    // Busco el rango de vida correspondiente al nivel actual
+    const rangoVida = vidaPorNivel[nivelActual];
 
+    // Genero una cantidad de vida aleatoria dentro del rango
+    vidaActualEnemigo = Math.floor(
+        Math.random() * (rangoVida.maximo - rangoVida.minimo + 1)
+    ) + rangoVida.minimo;
+
+    // Muestro los datos del enemigo en el HTML
     nombreEnemigo.textContent = enemigoActual.name;
     vidaEnemigo.textContent = vidaActualEnemigo;
 

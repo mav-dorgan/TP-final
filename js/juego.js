@@ -14,7 +14,6 @@ btnSeleccionPj.addEventListener ('click', function (){
 
 // ========= DATOS DEL COMBATE =============
 
-
 // Acá se guardará el personaje elegido
 let personajeElegido = null;
 
@@ -104,6 +103,13 @@ for (let tarjeta of tarjetasPersonajes) {
 
 // ======== BOTON COMENZAR COMBATE ========
 
+//Seccionesde recompensas y final de partida para ocultarlas
+const zonaRecompensas = document.querySelector ('#zonaRecompensas');
+const resultadoJuego = document.querySelector ('#resultadoJuego');
+
+zonaRecompensas.hidden = true;
+resultadoJuego.hidden = true;
+
 //datos generales
 const zonaCombate = document.querySelector ('#zonaCombate');
 const nivelNumero = document.querySelector('#nivelNumero');
@@ -117,6 +123,9 @@ const imgJugador = document.querySelector ('#imagenJugador');
 //panel del enemigo
 const nombreEnemigo = document.querySelector('#nombreEnemigo');
 const vidaEnemigo = document.querySelector('#vidaEnemigo');
+
+//botones del combate
+const ataqueBasico = document.querySelector('#ataqueBasico');
 
 zonaCombate.hidden = true;
 
@@ -160,7 +169,10 @@ btnComenzar.addEventListener ('click', async function (){
 })
 
 //=========== PEDIDO A LA API ===========
+
 async function cargarEnemigo() {
+
+    ataqueBasico.disabled = true;
 
     //la API ya clasifica las bestias por rangos de dificultad asi que los correspondo con los niveles del juego
     const dificultadPorNivel = {
@@ -213,5 +225,40 @@ async function cargarEnemigo() {
 
     // Muestro un mensaje inicial
     mensajeCombate.textContent =
-        `¡Te encuentras con un ${enemigoActual.name}!`;
+    `¡Te encuentras con un ${enemigoActual.name}!`;
+
+    ataqueBasico.disabled = false;
 }
+
+//========= ATAQUES DEL JUGADOR ==========
+
+//ATAQUE BASICO
+
+ataqueBasico.addEventListener('click', function () {
+    
+    //Tiro un dado de 6 caras
+    const resultadoDado = Math.floor (Math.random()*6) + 1;
+
+    //A ese numero aleatorio le sumo el daño base
+    const daño = 5 + resultadoDado;
+
+    //Resto el daño a la vida del enemigo
+    vidaActualEnemigo -= daño;
+
+    //Evito que la vida del enemigo se vaya por debajo de 0
+    if (vidaActualEnemigo < 0) {
+        vidaActualEnemigo = 0;
+    }
+
+    //Actualizo la vida que se ve en pantalla y muestro el mensaje con la acción
+    vidaEnemigo.innerHTML = vidaActualEnemigo;
+
+    mensajeCombate.innerHTML = `Sacaste ${resultadoDado} en el dado. ¡Hiciste ${daño} puntos de daño!`
+
+    //Corroboro que el enemigo no haya sido derrotado
+    if (vidaActualEnemigo === 0) {
+        zonaRecompensas.hidden = false;
+        zonaCombate.hidden = true;
+    }
+});
+    

@@ -12,8 +12,6 @@ btnSeleccionPj.addEventListener ('click', function (){
     seleccionPersonaje.hidden = false;
 })
 
-btnComenzar.disabled = true;
-
 // ========= DATOS DEL COMBATE =============
 
 
@@ -26,7 +24,7 @@ const personajes = {
         nombre: 'Vind',
         vidaMaxima: 30,
         habilidad: 'Golpe de viento',
-        imagen: 'img/juego/personajes/vind-chibi.png',
+        imagenSrc: 'img/juego/personajes/vind-chibi.png',
         imagenAlt: 'ilustración chibi de Vind'
     },
 
@@ -34,7 +32,7 @@ const personajes = {
         nombre: 'Cala',
         vidaMaxima: 30,
         habilidad: 'Curación divina',
-        imagen: 'img/juego/personajes/cala-chibi.png',
+        imagenSrc: 'img/juego/personajes/cala-chibi.png',
         imagenAlt: 'ilustración chibi de Cala'
     },
 
@@ -66,6 +64,8 @@ let enemigoActual = null;
 //capturo las tarjetas y el boton de comenzar del DOM
 const tarjetasPersonajes = document.querySelectorAll('.personaje-card');
 const btnComenzar = document.querySelector('#comenzarJuego');
+
+btnComenzar.disabled = true;
 
 // Recorro todas las tarjetas
 for (let tarjeta of tarjetasPersonajes) {
@@ -120,17 +120,98 @@ const vidaEnemigo = document.querySelector('#vidaEnemigo');
 
 zonaCombate.hidden = true;
 
-btnComenzar.addEventListener ('click', function (){
+btnComenzar.addEventListener ('click', async function (){
 
     //busco los datos del personaje elegido
     const datosJugador = personajes[personajeElegido];
+    
+    // Inicializo la vida del jugador
+    vidaActualJugador = datosJugador.vidaMaxima;
 
     seleccionPersonaje.hidden = true;
     zonaCombate.hidden = false;
+    
 
     //muestro el nombre y la vida inicial del jugador
     nombreJugador.innerHTML = datosJugador.nombre;
     vidaJugador.innerHTML = datosJugador.vidaMaxima;
     imgJugador.src = datosJugador.imagenSrc;
     imgJugador.alt = datosJugador.imagenAlt;
+
+    // Muestro el nivel actual
+    nivelNumero.innerHTML = nivelActual;
+
+    // Indico que se está buscando un enemigo
+    mensajeCombate.textContent = 'Buscando enemigo...';
+
+    //Pedido a la API
+    try {
+        // Elijo y cargo un enemigo de la API
+        await cargarEnemigo();
+
+    } catch (error) {
+        // Muestro un mensaje si falla la consulta
+        mensajeCombate.textContent =
+            'No se pudo cargar el enemigo. Intentá comenzar nuevamente.';
+
+        console.error('Error al cargar el enemigo:', error);
+    }
+
 })
+
+//=========== PEDIDO A LA API ===========
+async function cargarEnemigo() {
+
+    //la API ya clasifica las bestias por rangos de dificultad asi que los correspondo con los niveles del juego
+    const dificultadPorNivel = {
+        1: 0.25,
+        2: 0.5,
+        3: 1,
+    };
+
+    // Aplico cada dificultad a cada uno de los niveles (1: 0.25 y asi)
+    const dificultad = dificultadPorNivel[nivelActual];
+
+    // Obtengo la lista de todos monstruos de esa dificultad, solo pidiendo la información basica para no sobrecargar la página
+    const respuestaLista = await fetch(
+        `https://www.dnd5eapi.co/api/2014/monsters?challenge_rating=${dificultad}`
+    );
+
+    // Compruebo que la consulta haya funcionado
+    if (!respuestaLista.ok) {
+        throw new Error('No se pudo obtener la lista de monstruos');
+    }
+
+    // Convierto la respuesta a un objeto JavaScript
+    const datosLista = await respuestaLista.json();
+
+    // Elijo un monstruo al azar de la lista, determinando un numero al azar entre 1 y la cantidad de monstruos obtenidos
+    const indiceAleatorio = Math.floor(
+        Math.random() * datosLista.results.length
+    );
+
+    const monstruoElegido = datosLista.results[indiceAleatorio];
+
+    // Ahora si, consulto los datos completos de ese monstruo
+    const respuestaMonstruo = await fetch(
+        `https://www.dnd5eapi.co/api/2014/monsters/${monstruoElegido.index}`
+    );
+
+    // Compruebo que la consulta haya funcionado
+    if (!respuestaMonstruo.ok) {
+        throw new Error('No se pudieron obtener los datos del monstruo');
+    }
+
+    // Convierto la respuesta a un objeto JavaScript
+    enemigoActual = await respuestaMonstruo.json();
+
+    // Guardo y muestro los datos del enemigo en el HTML
+    vidaActualEnemigo = enemigoActual.hit_points;
+
+    nombreEnemigo.textContent = enemigoActual.name;
+    vidaEnemigo.textContent = vidaActualEnemigo;
+
+    // Muestro un mensaje inicial
+    mensajeCombate.textContent =
+        `¡Te encuentras con un ${enemigoActual.name}!`;
+}

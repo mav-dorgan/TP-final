@@ -1,16 +1,6 @@
-//======= BOTON PARA IR A SECCIÓN PERSONAJES =======
-//cada una de las secciones que se esconden y aparecen se capturan con su respectivo botón
-
-const btnSeleccionPj = document.querySelector ('#btnSeleccionPj');
-const presentacion = document.querySelector ('#presentacionJuego');
-const seleccionPersonaje = document.querySelector ('#seleccionPersonaje');
-
-seleccionPersonaje.hidden = true;
-
-btnSeleccionPj.addEventListener ('click', function (){
-    presentacion.hidden = true;
-    seleccionPersonaje.hidden = false;
-})
+/*========================
+        DATOS GENERALES
+==========================*/
 
 // ========= DATOS DEL COMBATE =============
 
@@ -49,14 +39,43 @@ const personajes = {
 // Nivel en el que se encuentra el jugador
 let nivelActual = 1;
 
-// Vida actual del jugador
+// Vida actual y maxima del jugador
 let vidaActualJugador = 0;
+let vidaMaximaJugador = 0;
 
 // Vida actual del enemigo
 let vidaActualEnemigo = 0;
 
 // Datos del enemigo seleccionado
 let enemigoActual = null;
+
+//Habilidades especiales de cada personaje
+// Efecto de Vind: el enemigo recibe un dado extra en su próximo ataque
+let dadoExtraEnemigo = false;
+
+// Efecto de Itsuri: reduce a la mitad el próximo daño recibido
+let escudoActivo = false;
+
+// Turnos que faltan para volver a usar la habilidad de Itsuri
+let escudoRecarga = 0;
+
+/*=========================== 
+      SECCION PERSONAJES
+==============================*/
+
+//======= BOTON PARA IR A SECCIÓN PERSONAJES =======
+//cada una de las secciones que se esconden y aparecen se capturan con su respectivo botón
+
+const btnSeleccionPj = document.querySelector ('#btnSeleccionPj');
+const presentacion = document.querySelector ('#presentacionJuego');
+const seleccionPersonaje = document.querySelector ('#seleccionPersonaje');
+
+seleccionPersonaje.hidden = true;
+
+btnSeleccionPj.addEventListener ('click', function (){
+    presentacion.hidden = true;
+    seleccionPersonaje.hidden = false;
+})
 
 // ========= SELECCIÓN DE PERSONAJE ============
 
@@ -126,6 +145,7 @@ const vidaEnemigo = document.querySelector('#vidaEnemigo');
 
 //botones del combate
 const ataqueBasico = document.querySelector('#ataqueBasico');
+const habilidadEspecial = document.querySelector('#habilidadEspecial');
 
 zonaCombate.hidden = true;
 
@@ -133,6 +153,10 @@ btnComenzar.addEventListener ('click', async function (){
 
     //busco los datos del personaje elegido
     const datosJugador = personajes[personajeElegido];
+    vidaMaximaJugador = datosJugador.vidaMaxima;
+
+    habilidadEspecial.innerHTML = datosJugador.habilidad;
+    habilidadEspecial.disabled = false;
     
     // Inicializo la vida del jugador
     vidaActualJugador = datosJugador.vidaMaxima;
@@ -168,11 +192,15 @@ btnComenzar.addEventListener ('click', async function (){
 
 })
 
-//=========== PEDIDO A LA API ===========
+/*=========================== 
+        PEDIDO A LA API
+==============================*/
 
 async function cargarEnemigo() {
 
     ataqueBasico.disabled = true;
+    ataqueBasico.disabled = true;
+    habilidadEspecial.disabled = true;
 
     ////Según el nivel cambia la cantidad de vida que tiene el enemigo, entonces determino ese rango
     const vidaPorNivel = {
@@ -244,16 +272,52 @@ async function cargarEnemigo() {
     ataqueBasico.disabled = false;
 }
 
-//========= ATAQUES DEL JUGADOR ==========
+/*=========================== 
+      ATAQUES DEL JUGADOR
+==============================*/
 
-//ATAQUE BASICO
+//Tiro un dado de 6 caras
+function tirarDado () { 
+    Math.floor (Math.random()*6) + 1;
+}
+
+//Funciion para comprobar que el enemigo haya sido derrotado
+function comprobarEnemigoDerrotado () {
+if (vidaActualEnemigo === 0) {
+    zonaRecompensas.hidden = false;
+    zonaCombate.hidden = true;
+
+    return true;
+}else{
+
+    return false;
+}}
+
+//funcion para comprobar que el jugador haya sido derrotado
+function comprobarJugadorDerrotado () {
+if (vidaActualJugador === 0) {
+    zonaCombate.hidden = true;
+    resultadoJuego.hidden = false;
+
+    //si el jugador es derrotado se pasa a la pantalla final con un mensaje de volver a intentar
+    document.querySelector('#tituloResultado').innerHTML =
+    '¡Fin de la partida!';
+
+    document.querySelector('#mensajeResultado').innerHTML =
+    'Tus puntos de vida llegaron a cero. Tendrás que comenzar nuevamente.';
+
+    return true;
+}else{
+
+    return false;
+}}
+
+//=========== ATAQUE BASICO ===========
 
 ataqueBasico.addEventListener('click', function () {
-    
-    //Tiro un dado de 6 caras
-    const resultadoDado = Math.floor (Math.random()*6) + 1;
 
     //A ese numero aleatorio le sumo el daño base
+    const resultadoDado = tirarDado ();
     const daño = 5 + resultadoDado;
 
     //Resto el daño a la vida del enemigo
@@ -269,10 +333,64 @@ ataqueBasico.addEventListener('click', function () {
 
     mensajeCombate.innerHTML = `Sacaste ${resultadoDado} en el dado. ¡Hiciste ${daño} puntos de daño!`
 
-    //Corroboro que el enemigo no haya sido derrotado
-    if (vidaActualEnemigo === 0) {
-        zonaRecompensas.hidden = false;
-        zonaCombate.hidden = true;
-    }
+    finalizarTurnoJugador ();
 });
-    
+
+//========= CAMBIO DE TURNOS ===========
+
+// Realiza la acción del jugador y luego permite el contraataque
+function finalizarTurnoJugador() {
+    // Si el enemigo ya fue derrotado, no contraataca
+    if (comprobarEnemigoDerrotado()) {
+        return;
+    }
+
+    atacarJugador();
+
+    // Si el jugador sigue con vida, actualizo la recarga de Itsuri. Cuando el contador baja a 0 la habilidad se desbloquea nuevamente.
+    if (vidaActualJugador > 0 && personajeElegido === 'mago') {
+        if (turnosRecargaItsuri > 0) {
+            turnosRecargaItsuri--;
+        }
+
+        if (turnosRecargaItsuri === 0) {
+            habilidadEspecial.disabled = false;
+        }
+    }
+}
+
+//=========== CONTRAATAQUE ===========
+
+function atacarJugador () {
+
+    //con esta variable voy aumentando el daño base que hace el enemigo por nivel.
+    //nivel 1: 3 + 1d6, Nivel 2: 6 + 1d6, Nivel 3: 9 + 1d6
+    const dañoBase = nivelActual * 3;
+    let daño = tirarDado + dañoBase;
+
+    //La habilidad especial de Vind hace que el enemigo tire un dado extra
+    if (dadoExtraEnemigo) {
+        daño += tirarDado();
+        dadoExtraEnemigo = false;
+    }
+
+    //La habilidad de itsuri reduce a la mitad el daño recibido
+    if (escudoActivo) {
+        daño = Math.ceil (daño/2);
+        escudoActivo = false;
+    }
+
+    // Resto el daño recibido a la vida del jugador, lo muestro y compruebo que no haya sido derrotado
+    vidaActualJugador -= daño;
+
+    if (vidaActualJugador < 0) {
+        vidaActualJugador = 0;
+    }
+
+    vidaJugador.innerHTML = vidaActualJugador;
+
+    mensajeCombate.innerHTML =
+    `El enemigo te atacó e hizo ${daño} puntos de daño.`;
+
+    comprobarJugadorDerrotado();
+}

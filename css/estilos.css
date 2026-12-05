@@ -1,0 +1,35 @@
+/*============================
+        JUEGO DE COMBATE
+=============================*/
+
+/*=========== SELECCIÓN DE PERSONAJES ===========*/
+
+.personaje-card {
+    text-align: left;
+    cursor: pointer;
+    background-color: transparent;
+    color: inherit;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+/* Efecto al pasar el cursor */
+.personaje-card:hover {
+    transform: scale(1.03);
+}
+
+/* Tarjetas que no fueron seleccionadas */
+.personaje-card.atenuado {
+    opacity: 0.45;
+}
+
+/* Tarjeta seleccionada */
+.personaje-card.seleccionado {
+    border: 2px solid var(--color-oscuro);
+    transform: scale(1.03);
+}
+
+/* Indicador de foco para navegación con teclado */
+.personaje-card:focus-visible {
+    outline: 3px solid var(--color-oscuro);
+    outline-offset: 3px;
+}

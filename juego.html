@@ -31,66 +31,64 @@
 
             <!--PRESENTACIÓN DEL JUEGO-->
             <section id="presentacionJuego">
-                <h1>Juego de Combate</h1>
-                <p>¡Elegí entre 3 de los personajes de Celestia y pelea contra las monstruos que amenazan en tres niveles distintos!</p>
-                <p>¡Utiliza habilidades especiales y gana objetos especiales para vencer a los enemigos!</p>
+                <article id="introduccionJuego">
+                    <h1>Juego de Combate</h1>
+                    <p>¡Elegí entre 3 de los personajes de Celestia y pelea contra las monstruos que amenazan en tres niveles distintos!</p>
+                    <p>¡Utiliza habilidades especiales y gana objetos especiales para vencer a los enemigos!</p>
 
-                <button type="button"
-                data-bs-toggle="collapse"
-                data-bs-target="#reglasJuego" 
-                aria-expanded="false"
-                aria-controls="reglasJuego">¿Cómo jugar?</button>
-                <!--data-bs-toggle="collapse": indica que el botón controla un elemento desplegable.
-                data-bs-target="#reglasJuego": señala qué elemento se va a desplegar.
-                aria-expanded="false": indica que inicialmente está cerrado.
-                aria-controls="reglasJuego": relaciona el botón con la sección que controla.-->
+                    <button type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#reglasJuego" 
+                    aria-expanded="false"
+                    aria-controls="reglasJuego">¿Cómo jugar?</button>
+                    <!--data-bs-toggle="collapse": indica que el botón controla un elemento desplegable.
+                    data-bs-target="#reglasJuego": señala qué elemento se va a desplegar.
+                    aria-expanded="false": indica que inicialmente está cerrado.
+                    aria-controls="reglasJuego": relaciona el botón con la sección que controla.-->
+                </article>
+
+                <!--REGLAS DEL JUEGO-->
+                <!--esta sección se despliega al apretar el botón de '¿cómo jugar?'. El despliegue se realiza con la biblioteca JS de Bootstrap-->
+                <article class="collapse card card-body" id="reglasJuego">
+
+                    <h2>¿Cómo jugar?</h2>
+                    <p>El juego consiste en una serie de combates por turnos divididos en tres niveles de dificultad creciente. Tu objetivo es superar los tres desafíos y demostrar que tenés lo necesario para convertirte en un héroe.</p>
+
+
+                    <h3>Elección de personaje</h3>
+                    <p>Al comenzar el juego se deberá elegir entre 3 de los personajes de Celestia. Cada uno de ellos posee una habilidad que trae una ventaja pero a su vez una complicación.</p>
+                    <ul>
+                        <li><strong>Cala, la clérigo:</strong> puede curarse a sí misma, pero al hacerlo pierde la oportunidad de atacar durante ese turno.</li>
+                        <li><strong>Vind, el guerrero:</strong> posee un ataque más poderoso, pero a cambio recibe daño adicional</li>
+                        <li><strong>Itsuri, el mago:</strong> tiene el poder de crear un escudo mágico que absorbe parte del daño, pero la habilidad se recarga cada 3 turnos</li>
+                    </ul>
+
+                    <h3>El combate</h3>
+                    <p>Una vez elegido tu personaje, comenzará el combate contra un monstruo seleccionado al azar según el nivel en el que te encuentres.</p>
+
+                    <p>Durante tu turno podrás elegir entre realizar un ataque básico o utilizar tu habilidad especial, siempre que esté disponible.</p>
+
+                    <p>Cada ataque y curación está determinado por una tirada de dados. El daño de los ataques se calcula sumando 5 puntos a una tirada de un dado de seis caras (5 + 1d6). Una vez finalizado tu turno, el enemigo contraatacará. Su daño también se determina mediante una tirada de dados y aumenta según el nivel de dificultad.</p>
+                    
+                    <p>Cuando logres derrotar al monstruo, podrás elegir una recompensa antes de avanzar al siguiente nivel.</p>
+
+                    <h3>Objetos y recompensas</h3>
+                    <p>Al finalizar cada nivel se presentarán tres opciones de objetos o mejoras. Deberás elegir una de ellas para ayudarte en los combates siguientes.</p>
+
+                    <p>Existen dos tipos de recompensas:</p>
+                    <ul>
+                        <li><strong>Mejoras permanentes:</strong> aumentan atributos como la vida máxima o el daño de tus ataques. Sus efectos se mantienen durante el resto de la partida.</li>
+                        <li><strong>Objetos consumibles:</strong> como pociones, escudos y armas especiales. Ofrecen beneficios más importantes, pero tienen un único uso.</li>
+                    </ul>
+
+                    <h3>Niveles y condiciones de victoria</h3>
+                    <p>Para ganar la partida deberás superar los tres niveles y derrotar a todos sus enemigos. Si tus puntos de vida llegan a cero durante cualquiera de los combates, perderás la partida y deberás comenzar nuevamente desde el principio.</p>
+                </article>
+
+                <!-- BOTÓN PARA CONTINUAR A LA SELECCIÓN -->
+                <button type="button" class="btn btn-primary" id="btnSeleccionPj">Elegir personaje!</button>
+
             </section>
-
-            <!--REGLAS DEL JUEGO-->
-            <!--esta sección se despliega al apretar el botón de '¿cómo jugar?'. El despliegue se realiza con la biblioteca JS de Bootstrap-->
-            <section class="collapse card card-body" id="reglasJuego">
-
-            <h2>¿Cómo jugar?</h2>
-            <p>El juego consiste en una serie de combates por turnos divididos en tres niveles de dificultad creciente. Tu objetivo es superar los tres desafíos y demostrar que tenés lo necesario para convertirte en un héroe.</p>
-
-
-            <h3>Elección de personaje</h3>
-            <p>Al comenzar el juego se deberá elegir entre 3 de los personajes de Celestia. Cada uno de ellos posee una habilidad que trae una ventaja pero a su vez una complicación.</p>
-            <ul>
-                <li><strong>Cala, la clérigo:</strong> puede curarse a sí misma, pero al hacerlo pierde la oportunidad de atacar durante ese turno.</li>
-                <li><strong>Vind, el guerrero:</strong> posee un ataque más poderoso, pero a cambio recibe daño adicional</li>
-                <li><strong>Itsuri, el mago:</strong> tiene el poder de crear un escudo mágico que absorbe parte del daño, pero la habilidad se recarga cada 3 turnos</li>
-            </ul>
-
-            <h3>El combate</h3>
-            <p>Una vez elegido tu personaje, comenzará el combate contra un monstruo seleccionado al azar según el nivel en el que te encuentres.</p>
-
-            <p>Durante tu turno podrás elegir entre realizar un ataque básico o utilizar tu habilidad especial, siempre que esté disponible.</p>
-
-            <p>Cada ataque y curación está determinado por una tirada de dados. El daño de los ataques se calcula sumando 5 puntos a una tirada de un dado de seis caras (5 + 1d6). Una vez finalizado tu turno, el enemigo contraatacará. Su daño también se determina mediante una tirada de dados y aumenta según el nivel de dificultad.</p>
-            
-            <p>Cuando logres derrotar al monstruo, podrás elegir una recompensa antes de avanzar al siguiente nivel.</p>
-
-            <h3>Objetos y recompensas</h3>
-            <p>Al finalizar cada nivel se presentarán tres opciones de objetos o mejoras. Deberás elegir una de ellas para ayudarte en los combates siguientes.</p>
-
-            <p>Existen dos tipos de recompensas:</p>
-            <ul>
-                <li><strong>Mejoras permanentes:</strong> aumentan atributos como la vida máxima o el daño de tus ataques. Sus efectos se mantienen durante el resto de la partida.</li>
-                <li><strong>Objetos consumibles:</strong> como pociones, escudos y armas especiales. Ofrecen beneficios más importantes, pero tienen un único uso.</li>
-            </ul>
-
-            <h3>Niveles y condiciones de victoria</h3>
-            <p>Para ganar la partida deberás superar los tres niveles y derrotar a todos sus enemigos. Si tus puntos de vida llegan a cero durante cualquiera de los combates, perderás la partida y deberás comenzar nuevamente desde el principio.</p>
-            </section>
-
-            <!-- BOTÓN PARA CONTINUAR A LA SELECCIÓN -->
-            <div class="text-center">
-                <a href="#seleccionPersonaje" class="btn btn-primary">
-                    Elegir personaje
-                </a>
-            </div>
-
             <!--SECCIÓN DOS: SELECCIÓN DE PERSONAJE-->
             <!--Esta sección se muestra luego de tocar el botón 'Elegir personaje'-->
             <section id="seleccionPersonaje">

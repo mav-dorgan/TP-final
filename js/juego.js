@@ -270,6 +270,8 @@ async function cargarEnemigo() {
     `¡Te encuentras con un ${enemigoActual.name}!`;
 
     ataqueBasico.disabled = false;
+    habilidadEspecial.disabled = false;
+    actualizarBotonHabilidad();
 }
 
 /*=========================== 
@@ -278,7 +280,7 @@ async function cargarEnemigo() {
 
 //Tiro un dado de 6 caras
 function tirarDado () { 
-    Math.floor (Math.random()*6) + 1;
+   return Math.floor (Math.random()*6) + 1;
 }
 
 //Funciion para comprobar que el enemigo haya sido derrotado
@@ -338,6 +340,7 @@ ataqueBasico.addEventListener('click', function () {
 
 //========= HABILIDADES ESPECIALES ===========
 
+
 habilidadEspecial.addEventListener ('click', function () {
     switch (personajeElegido) {
 
@@ -389,18 +392,23 @@ habilidadEspecial.addEventListener ('click', function () {
         case 'mago':
         
         escudoActivo = true;
-        turnosRecargaItsuri = 4;
+        escudoRecarga = 4;
 
         habilidadEspecial.disabled = true;
 
         mensajeCombate.textContent =
         '¡Escudo mágico! El próximo daño que recibas se reducirá a la mitad.';
-
-        finalizarTurnoJugador();
             
         break;
     }
 })
+
+//Deshabilito el boton para curar de Cala si la vida esta completa
+function actualizarBotonHabilidad() {
+    if (personajeElegido === 'clerigo') {
+        habilidadEspecial.disabled = vidaActualJugador >= vidaMaximaJugador;
+    }
+}
 
 // =========== CAMBIO DE TURNOS ===========
 
@@ -411,18 +419,36 @@ function finalizarTurnoJugador() {
         return;
     }
 
-    atacarJugador();
+    // Evito que el jugador actúe mientras espera el contraataque
+    ataqueBasico.disabled = true;
+    habilidadEspecial.disabled = true;
 
-    // Si el jugador sigue con vida, actualizo la recarga de Itsuri. Cuando el contador baja a 0 la habilidad se desbloquea nuevamente.
-    if (vidaActualJugador > 0 && personajeElegido === 'mago') {
-        if (turnosRecargaItsuri > 0) {
-            turnosRecargaItsuri--;
+    setTimeout(function() {
+        
+        //el enemigo contraataca
+        atacarJugador();
+
+        // Si el jugador sigue con vida, actualizo la recarga de Itsuri. Cuando el contador baja a 0 la habilidad se desbloquea nuevamente.
+        if (vidaActualJugador > 0 && personajeElegido === 'mago') {
+            if (escudoRecarga > 0) {
+                escudoRecarga--;
+            }
         }
 
-        if (turnosRecargaItsuri === 0) {
-            habilidadEspecial.disabled = false;
+        // Si ambos siguen con vida, habilito las acciones del jugador
+        if (vidaActualJugador > 0) {
+            ataqueBasico.disabled = false;
+
+            if (personajeElegido === 'clerigo') {
+                actualizarBotonHabilidad();
+            } else if (personajeElegido === 'mago') {
+                habilidadEspecial.disabled = escudoRecarga > 0;
+            } else {
+                habilidadEspecial.disabled = false;
+            }
         }
-    }
+
+    }, 2000);
 }
 
 //=========== CONTRAATAQUE ===========
@@ -432,7 +458,7 @@ function atacarJugador () {
     //con esta variable voy aumentando el daño base que hace el enemigo por nivel.
     //nivel 1: 3 + 1d6, Nivel 2: 6 + 1d6, Nivel 3: 9 + 1d6
     const dañoBase = nivelActual * 3;
-    let daño = tirarDado + dañoBase;
+    let daño = tirarDado() + dañoBase;
 
     //La habilidad especial de Vind hace que el enemigo tire un dado extra
     if (dadoExtraEnemigo) {
@@ -457,6 +483,8 @@ function atacarJugador () {
 
     mensajeCombate.innerHTML =
     `El enemigo te atacó e hizo ${daño} puntos de daño.`;
+
+    actualizarBotonHabilidad();
 
     comprobarJugadorDerrotado();
 }

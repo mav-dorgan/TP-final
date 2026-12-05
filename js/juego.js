@@ -336,7 +336,73 @@ ataqueBasico.addEventListener('click', function () {
     finalizarTurnoJugador ();
 });
 
-//========= CAMBIO DE TURNOS ===========
+//========= HABILIDADES ESPECIALES ===========
+
+habilidadEspecial.addEventListener ('click', function () {
+    switch (personajeElegido) {
+
+        //VIND: crea daño extra pero recibe daño extra también
+        case 'guerrero':
+
+            const dadoUno = tirarDado();
+            const dadoDos = tirarDado();
+            const daño = 5 + dadoUno + dadoDos;
+
+            vidaActualEnemigo -= daño;
+
+            if (vidaActualEnemigo < 0) {
+                vidaActualEnemigo = 0;
+            }
+
+            vidaEnemigo.innerHTML = vidaActualEnemigo;
+
+            // El dado extra se aplicará al próximo ataque del enemigo
+            dadoExtraEnemigo = true;
+
+            mensajeCombate.innerHTML =
+            `¡Golpe de viento! Sacaste ${dadoUno} y ${dadoDos}. Hiciste ${daño} puntos de daño.`;
+
+            finalizarTurnoJugador();
+        break;
+
+        //CALA: se cura pero pierde la oportunidad de atacar
+        case 'clerigo':
+
+        const curacion = 10 + tirarDado();
+        vidaActualJugador += curacion;
+
+        // La curación no puede superar la vida máxima
+        if (vidaActualJugador > vidaMaximaJugador) {
+            vidaActualJugador = vidaMaximaJugador;
+        }
+
+        vidaJugador.innerHTML = vidaActualJugador;
+
+        mensajeCombate.innerHTML =
+        `¡Curación divina! Recuperaste ${curacion} puntos de vida.`;
+
+        // Cala no daña al enemigo, pero termina su turno
+        finalizarTurnoJugador();
+        break;
+
+        // ITSURI: activa un escudo y comienza la recarga
+        case 'mago':
+        
+        escudoActivo = true;
+        turnosRecargaItsuri = 4;
+
+        habilidadEspecial.disabled = true;
+
+        mensajeCombate.textContent =
+        '¡Escudo mágico! El próximo daño que recibas se reducirá a la mitad.';
+
+        finalizarTurnoJugador();
+            
+        break;
+    }
+})
+
+// =========== CAMBIO DE TURNOS ===========
 
 // Realiza la acción del jugador y luego permite el contraataque
 function finalizarTurnoJugador() {

@@ -843,3 +843,79 @@ function finalizarPartida () {
     document.querySelector('#mensajeResultado').innerHTML =
         '¡Superaste los tres niveles y derrotaste a todos los enemigos!';
 }
+
+//========= BOTON VOLVER A JUGAR =============
+
+//Al tocar volver a jugar se reinician todas las variables utilizadas y se vuelve al comienzo
+let botonReiniciar = document.querySelector ('#reiniciarJuego')
+
+botonReiniciar.addEventListener ('click', function () {
+    reiniciarJuego ();
+})
+
+function reiniciarJuego () {
+
+    // Reinicio el progreso del jugador
+    personajeElegido = null;
+    nivelActual = 1;
+
+    // Reinicio la vida
+    vidaActualJugador = 0;
+    vidaMaximaJugador = 0;
+    vidaActualEnemigo = 0;
+
+    // Reinicio el enemigo
+    enemigoActual = null;
+
+    // Reinicio los efectos de las habilidades
+    dadoExtraEnemigo = false;
+    escudoActivo = false;
+    escudoRecarga = 0;
+
+    // Reinicio las mejoras permanentes
+    mejoraVida = 0;
+    mejoraDaño = 0;
+    mejoraHabilidad = 0;
+
+    // Vacío el inventario y las recompensas elegidas
+    inventario = [];
+    recompensasElegidas = [];
+
+    // Reinicio los efectos de las pociones
+    pocionFuerzaActiva = false;
+    pocionInvisibilidadActiva = false;
+
+    // Reinicio la selección de personaje
+    for (let tarjeta of tarjetasPersonajes) {
+        tarjeta.classList.remove('seleccionado');
+        tarjeta.classList.remove('atenuado');
+        tarjeta.setAttribute('aria-pressed', 'false');
+    }
+
+    btnComenzar.disabled = true;
+
+    // Limpio el inventario visible
+    botonesInventario.innerHTML = '';
+
+    // Vuelvo a habilitar los botones del combate
+    ataqueBasico.disabled = false;
+    habilidadEspecial.disabled = false;
+
+    // Limpio los datos que quedaron en pantalla
+    nivelNumero.textContent = '1';
+    nombreJugador.textContent = '';
+    vidaJugador.textContent = '';
+    imgJugador.removeAttribute('src');
+    imgJugador.alt = '';
+
+    nombreEnemigo.textContent = '';
+    vidaEnemigo.textContent = '';
+    mensajeCombate.textContent = '';
+
+    // Vuelvo a mostrar la presentación inicial
+    presentacion.hidden = false;
+    seleccionPersonaje.hidden = true;
+    zonaCombate.hidden = true;
+    zonaRecompensas.hidden = true;
+    resultadoJuego.hidden = true;
+}

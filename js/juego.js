@@ -209,6 +209,7 @@ const imgJugador = document.querySelector ('#imagenJugador');
 //panel del enemigo
 const nombreEnemigo = document.querySelector('#nombreEnemigo');
 const vidaEnemigo = document.querySelector('#vidaEnemigo');
+const imgEnemigo = document.querySelector("#imagenEnemigo");
 
 //botones del combate
 const ataqueBasico = document.querySelector('#ataqueBasico');
@@ -319,6 +320,16 @@ async function cargarEnemigo() {
 
     // Convierto la respuesta a un objeto JavaScript
     enemigoActual = await respuestaMonstruo.json();
+
+    // Muestro la imagen del enemigo si la API la proporciona
+    if (enemigoActual.image) {
+        imgEnemigo.src = `https://www.dnd5eapi.co${enemigoActual.image}`;
+        imgEnemigo.alt = `Imagen de ${enemigoActual.name}`;
+    } else {
+        // Si no hay imagen, evito que quede una imagen rota
+        imgEnemigo.removeAttribute("src");
+        imgEnemigo.alt = `No hay imagen disponible para ${enemigoActual.name}`;
+    }
 
     // Guardo y muestro los datos del enemigo en el HTML
     // Busco el rango de vida correspondiente al nivel actual

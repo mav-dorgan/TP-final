@@ -34,6 +34,16 @@
     outline-offset: 3px;
 }
 
+
+/*============ IMAGENES =======================*/
+
+#imagenEnemigo {
+    width: 12rem;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+    border-radius: 1rem;
+}
+
 /*============ OPCIONES RECOMPENSAS ==========*/
 
 .juego-card .card-img-top {

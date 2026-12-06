@@ -33,3 +33,14 @@
     outline: 3px solid var(--color-oscuro);
     outline-offset: 3px;
 }
+
+/*============ OPCIONES RECOMPENSAS ==========*/
+
+#opcionesRecompensas .card-img-top {
+    height: 12rem;
+    object-fit: contain;
+}
+
+#opcionesRecompensas button:hover {
+    transform: scale(1.03);
+}

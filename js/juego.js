@@ -3,6 +3,7 @@
 ==========================*/
 
 // ========= DATOS DEL COMBATE =============
+//Datos que podrían ser facilmente modificados en el futuro, agregando o cambiando personajes o mejoras/objetos
 
 // Acá se guardará el personaje elegido
 let personajeElegido = null;
@@ -34,6 +35,58 @@ const personajes = {
     }
 };
 
+// Mejoras permanentes y objetos consumibles
+const recompensas = [
+    {
+        id: 'vida',
+        nombre: 'Mejora de vida',
+        descripcion: 'Aumenta tu vida máxima 10 puntos',
+        tipo: 'permanente',
+        imagenSrc: 'img/juego/recompensas/mejora-vida.png',
+        imagenAlt: 'Ilustración de un escudo',
+    },
+    {
+        id: 'daño',
+        nombre: 'Mejora de daño',
+        descripcion: 'Aumenta en 1 punto el daño base de tus ataques',
+        tipo: 'permanente',
+        imagenSrc: 'img/juego/recompensas/mejora-daño.png',
+        imagenAlt: 'Ilustración de una espada',
+    },
+    {
+        id: 'habilidad',
+        nombre: 'Mejora de habilidad',
+        descripcion: '',
+        tipo: 'permanente',
+        imagenSrc: 'img/juego/recompensas/mejora-daño.png',
+        imagenAlt: 'Ilustración de un libro mágico',
+    },
+    {
+        id: 'pocionVida',
+        nombre: 'pocion de vida',
+        descripcion: 'Restaura toda tu vida al usarla',
+        tipo: 'consumible',
+        imagenSrc: 'img/juego/recompensas/pocion-vida.png',
+        imagenAlt: 'Ilustración de una poción roja',
+    },
+    {
+        id: 'pocionInvisibilidad',
+        nombre: 'pocion de invisibilidad',
+        descripcion: 'Evita el próximo ataque del enemigo',
+        tipo: 'consumible',
+        imagenSrc: 'img/juego/recompensas/pocion-invi.png',
+        imagenAlt: 'Ilustración de una poción celeste',
+    },
+    {
+        id: 'pocionFuerza',
+        nombre: 'pocion de fuerza',
+        descripcion: 'Tu próximo ataque hace 8 + 2d6 de daño',
+        tipo: 'consumible',
+        imagenSrc: 'img/juego/recompensas/pocion-fuerza.png',
+        imagenAlt: 'Ilustración de una pocion naranja',
+    },
+]
+
 // ======== ESTADO DEL COMBATE ========
 
 // Nivel en el que se encuentra el jugador
@@ -58,6 +111,20 @@ let escudoActivo = false;
 
 // Turnos que faltan para volver a usar la habilidad de Itsuri
 let escudoRecarga = 0;
+
+//Recompensas: mejoras permanentes
+let mejoraVida = 0;
+let mejoraDaño = 0;
+let mejoraHabilidad = 0;
+
+//inventario de objetos consumibles
+let inventario = [];
+
+let recompensaElegida = false;
+
+//Efectos de pociones (objetos consumibles)
+let pocionFuerzaActiva = false;
+let pocionInvisibilidadActiva = false;
 
 /*=========================== 
       SECCION PERSONAJES
@@ -289,6 +356,8 @@ if (vidaActualEnemigo === 0) {
     zonaRecompensas.hidden = false;
     zonaCombate.hidden = true;
 
+    mostrarRecompensas ();
+
     return true;
 }else{
 
@@ -487,4 +556,107 @@ function atacarJugador () {
     actualizarBotonHabilidad();
 
     comprobarJugadorDerrotado();
+}
+
+/*===========================
+        RECOMPENSAS
+===========================*/
+
+//Esta es una funcion auxiliar que sirve para cambiar la descripcion de la mejora de habilidad segun el personaje elegido
+function obtenerDescripcionRecompensa(recompensa) {
+    if (recompensa.id === 'habilidad') {
+        const descripcionesHabilidad = { 
+            guerrero: 'Aumenta el daño de Golpe de viento a 8 + 2d6 sin aumentar la penalización.',
+            clerigo: 'Aumenta tu curación divina a 12 + 1d6.',
+            mago: 'Reduces el daño recibido a un cuarto.'
+        };
+
+        return descripcionesHabilidad[personajeElegido];
+    }
+
+    return recompensa.descripcion;
+}
+
+function mostrarRecompensas () {
+
+    const opcionesRecompensas = document.querySelector ('#opcionesRecompensas');
+
+    recompensaElegida = false;
+
+    //Mezclo las recompensas y tomo tres distintas
+    const recompensasDisponibles = [...recompensas];
+
+    recompensasDisponibles.sort (function (){
+        return Math.random() - 0.5;
+    })
+
+    const opciones = recompensasDisponibles.slice (0,3);
+
+    //Limpio las opciones anteriores
+    opcionesRecompensas.innerHTML = '';
+
+    //Creo una tarjeta que funciona como boton por cada recompensa
+    for (let recompensa of opciones) {
+        const tarjeta = document.createElement ('div');
+
+        tarjeta.className = 'col-12 col-md-4';
+
+        tarjeta.innerHTML = 
+            `<div class="card h-100">
+                <img
+                    src="${recompensa.imagenSrc}"
+                    alt="${recompensa.imagenAlt}"
+                    class="card-img-top"
+                >
+
+                <div class="card-body d-flex flex-column">
+                    <h3 class="card-title">${recompensa.nombre}</h3>
+                    <p class="card-text">
+                        ${obtenerDescripcionRecompensa(recompensa)}
+                    </p>
+
+                    <button type="button" class="btn btn-primary mt-auto">
+                        Elegir recompensa
+                    </button>
+                </div>
+            </div>`;
+
+        const botonElegir = tarjeta.querySelector('button');
+
+        botonElegir.addEventListener('click', function () {
+            elegirRecompensa(recompensa);
+        });
+
+        opcionesRecompensas.appendChild(tarjeta);
+    }
+}
+
+function elegirRecompensa(recompensa) {
+
+    //Esta función evita que se presione dos veces el boton de recompensas
+    if (recompensaElegida) {
+    return;
+    }
+
+    recompensaElegida = true;
+
+    if (recompensa.tipo === 'permanente') {
+        switch (recompensa.id) {
+            case 'vida':
+                mejoraVida += 10
+                vidaMaximaJugador += 10;
+                vidaActualJugador += 10;
+                break;
+            
+            case 'daño':
+                mejoraDaño += 1;
+                break;
+            
+            case 'habilidad':
+                mejoraHabilidad += 1;
+                break;
+        }
+    } else {
+        inventario.push(recompensa);
+    }
 }

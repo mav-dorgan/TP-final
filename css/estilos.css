@@ -2,9 +2,9 @@
         JUEGO DE COMBATE
 =============================*/
 
-/*=========== SELECCIÓN DE PERSONAJES ===========*/
+/*=========== SELECCIÓN DE PERSONAJES Y RECOMPENSAS ===========*/
 
-.personaje-card {
+.personaje-card, .juego-card {
     text-align: left;
     cursor: pointer;
     background-color: transparent;
@@ -13,34 +13,30 @@
 }
 
 /* Efecto al pasar el cursor */
-.personaje-card:hover {
+.personaje-card:hover, .juego-card:hover {
     transform: scale(1.03);
 }
 
 /* Tarjetas que no fueron seleccionadas */
-.personaje-card.atenuado {
+.personaje-card.atenuado, .juego-card.atenuado {
     opacity: 0.45;
 }
 
 /* Tarjeta seleccionada */
-.personaje-card.seleccionado {
+.personaje-card.seleccionado, .juego-card.seleccionado {
     border: 2px solid var(--color-oscuro);
     transform: scale(1.03);
 }
 
 /* Indicador de foco para navegación con teclado */
-.personaje-card:focus-visible {
+.personaje-card:focus-visible, .juego-card:focus-visible {
     outline: 3px solid var(--color-oscuro);
     outline-offset: 3px;
 }
 
 /*============ OPCIONES RECOMPENSAS ==========*/
 
-#opcionesRecompensas .card-img-top {
+.juego-card .card-img-top {
     height: 12rem;
     object-fit: contain;
-}
-
-#opcionesRecompensas button:hover {
-    transform: scale(1.03);
 }

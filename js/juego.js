@@ -220,7 +220,7 @@ btnComenzar.addEventListener ('click', async function (){
 
     //busco los datos del personaje elegido
     const datosJugador = personajes[personajeElegido];
-    vidaMaximaJugador = datosJugador.vidaMaxima;
+    vidaMaximaJugador = datosJugador.vidaMaxima + mejoraVida;
 
     habilidadEspecial.innerHTML = datosJugador.habilidad;
     habilidadEspecial.disabled = false;
@@ -356,7 +356,14 @@ if (vidaActualEnemigo === 0) {
     zonaRecompensas.hidden = false;
     zonaCombate.hidden = true;
 
-    mostrarRecompensas ();
+    // Si derrotaste al enemigo del nivel 3, termina la partida
+    if (nivelActual === 3) {
+        finalizarPartida();
+    } else {
+        // En los niveles 1 y 2, se muestra la elección de recompensa
+        zonaRecompensas.hidden = false;
+        mostrarRecompensas();
+    }
 
     return true;
 }else{
@@ -389,7 +396,7 @@ ataqueBasico.addEventListener('click', function () {
 
     //A ese numero aleatorio le sumo el daño base
     const resultadoDado = tirarDado ();
-    const daño = 5 + resultadoDado;
+    const daño = 5 + mejoraDaño + resultadoDado;
 
     //Resto el daño a la vida del enemigo
     vidaActualEnemigo -= daño;
@@ -418,7 +425,9 @@ habilidadEspecial.addEventListener ('click', function () {
 
             const dadoUno = tirarDado();
             const dadoDos = tirarDado();
-            const daño = 5 + dadoUno + dadoDos;
+
+            const dañoBase = 5 + (mejoraHabilidad * 3)
+            const daño = dañoBase + dadoUno + dadoDos;
 
             vidaActualEnemigo -= daño;
 
@@ -440,34 +449,37 @@ habilidadEspecial.addEventListener ('click', function () {
         //CALA: se cura pero pierde la oportunidad de atacar
         case 'clerigo':
 
-        const curacion = 10 + tirarDado();
-        vidaActualJugador += curacion;
+            const curacionBase = 10 + (mejoraHabilidad * 2);
+            const resultadoDado = tirarDado ();
+            const curacion = curacionBase + resultadoDado;
 
-        // La curación no puede superar la vida máxima
-        if (vidaActualJugador > vidaMaximaJugador) {
-            vidaActualJugador = vidaMaximaJugador;
-        }
+            vidaActualJugador += curacion;
 
-        vidaJugador.innerHTML = vidaActualJugador;
+            // La curación no puede superar la vida máxima
+            if (vidaActualJugador > vidaMaximaJugador) {
+                vidaActualJugador = vidaMaximaJugador;
+            }
 
-        mensajeCombate.innerHTML =
-        `¡Curación divina! Recuperaste ${curacion} puntos de vida.`;
+            vidaJugador.innerHTML = vidaActualJugador;
 
-        // Cala no daña al enemigo, pero termina su turno
-        finalizarTurnoJugador();
+            mensajeCombate.innerHTML =
+            `¡Curación divina! Sacaste ${resultadoDado} en el dado, recuperas ${curacion} puntos de vida.`;
+
+            // Cala no daña al enemigo, pero termina su turno
+            finalizarTurnoJugador();
         break;
 
         // ITSURI: activa un escudo y comienza la recarga
         case 'mago':
         
-        escudoActivo = true;
-        escudoRecarga = 4;
+            escudoActivo = true;
+            escudoRecarga = 4;
 
-        habilidadEspecial.disabled = true;
+            habilidadEspecial.disabled = true;
 
-        mensajeCombate.textContent =
-        '¡Escudo mágico! El próximo daño que recibas se reducirá a la mitad.';
-            
+            mensajeCombate.textContent =
+            '¡Escudo mágico! El próximo daño que recibas se reducirá a la mitad.';
+                
         break;
     }
 })
@@ -537,9 +549,16 @@ function atacarJugador () {
 
     //La habilidad de itsuri reduce a la mitad el daño recibido
     if (escudoActivo) {
-        daño = Math.ceil (daño/2);
-        escudoActivo = false;
+    if (mejoraHabilidad === 0) {
+        daño = Math.ceil(daño / 2);
+    } else if (mejoraHabilidad === 1) {
+        daño = Math.ceil(daño / 4);
+    } else {
+        daño = 0;
     }
+
+    escudoActivo = false;
+}
 
     // Resto el daño recibido a la vida del jugador, lo muestro y compruebo que no haya sido derrotado
     vidaActualJugador -= daño;
@@ -566,9 +585,9 @@ function atacarJugador () {
 function obtenerDescripcionRecompensa(recompensa) {
     if (recompensa.id === 'habilidad') {
         const descripcionesHabilidad = { 
-            guerrero: 'Aumenta el daño de Golpe de viento a 8 + 2d6 sin aumentar la penalización.',
-            clerigo: 'Aumenta tu curación divina a 12 + 1d6.',
-            mago: 'Reduces el daño recibido a un cuarto.'
+            guerrero: 'Aumenta el daño base del Golpe sin aumentar la penalización.',
+            clerigo: 'Aumenta 2 puntos tu curación divina base.',
+            mago: 'Reduces aún más el daño recibido.'
         };
 
         return descripcionesHabilidad[personajeElegido];
@@ -602,31 +621,50 @@ function mostrarRecompensas () {
         tarjeta.className = 'col-12 col-md-4';
 
         tarjeta.innerHTML = 
-            `<div class="card h-100">
-                <img
-                    src="${recompensa.imagenSrc}"
-                    alt="${recompensa.imagenAlt}"
-                    class="card-img-top"
-                >
+                `<button type="button" id ="${recompensa.id}" class="card juego-card w-100" aria-pressed="false">
+                    <img
+                        src="${recompensa.imagenSrc}"
+                        alt="${recompensa.imagenAlt}"
+                        class="card-img-top"
+                    >
 
-                <div class="card-body d-flex flex-column">
-                    <h3 class="card-title">${recompensa.nombre}</h3>
-                    <p class="card-text">
-                        ${obtenerDescripcionRecompensa(recompensa)}
-                    </p>
+                    <div class="card-body">
+                        <h3 class="card-title">${recompensa.nombre}</h3>
+                        <p class="card-text">
+                            ${obtenerDescripcionRecompensa(recompensa)}
+                        </p>
+                    </div>
+                </button>`;
 
-                    <button type="button" class="btn btn-primary mt-auto">
-                        Elegir recompensa
-                    </button>
-                </div>
-            </div>`;
+        //capturo el botón que acabo de crear como tarjeta
+        const tarjetaRecompensa = tarjeta.querySelector('.juego-card');
 
-        const botonElegir = tarjeta.querySelector('button');
+        // Al hacer click, envío la recompensa correspondiente
+        tarjetaRecompensa.addEventListener('click', function () {
 
-        botonElegir.addEventListener('click', function () {
+            // Quito las clases anteriores de todas las tarjetas
+            const tarjetasRecompensas = opcionesRecompensas.querySelectorAll('.juego-card');
+
+            for (let otraTarjeta of tarjetasRecompensas) {
+                otraTarjeta.classList.remove('seleccionado');
+                otraTarjeta.classList.remove('atenuado');
+                otraTarjeta.setAttribute('aria-pressed', 'false');
+
+                // Atenúo las tarjetas que no fueron elegidas
+                if (otraTarjeta !== tarjetaRecompensa) {
+                    otraTarjeta.classList.add('atenuado');
+                }
+            }
+
+            // Marco la tarjeta elegida
+            tarjetaRecompensa.classList.add('seleccionado');
+            tarjetaRecompensa.setAttribute('aria-pressed', 'true');
+
             elegirRecompensa(recompensa);
+            avanzarNivel ();
         });
 
+        // Agrego la tarjeta al contenedor
         opcionesRecompensas.appendChild(tarjeta);
     }
 }
@@ -659,4 +697,54 @@ function elegirRecompensa(recompensa) {
     } else {
         inventario.push(recompensa);
     }
+
+    // Evita que se puedan elegir otras recompensas
+    const botonesRecompensa = document.querySelectorAll('#opcionesRecompensas button');
+
+    for (let boton of botonesRecompensa) {
+        boton.disabled = true;
+    }
+}
+
+//========= BOTON SIGUIENTE NIVEL =============
+
+function avanzarNivel () {
+    nivelActual++;
+
+    //Se restaura la vida al máximo incluyendo las mejoras permanentes
+    vidaActualJugador = vidaMaximaJugador;
+
+    //Se reinician los efectos temporales del combte anterior
+    dadoExtraEnemigo = false;
+    escudoActivo = false;
+    escudoRecarga = 0;
+
+    //Actualizo lo que se ve en pantalla
+    nivelNumero.innerHTML = nivelActual;
+    vidaJugador.innerHTML = vidaActualJugador;
+
+    zonaRecompensas.hidden = true;
+    zonaCombate.hidden = false;
+
+    mensajeCombate.textContent = 'Buscando enemigo...';
+
+    // Cargo el enemigo correspondiente al nuevo nivel
+    cargarEnemigo().catch(function (error) {
+        mensajeCombate.textContent =
+            'No se pudo cargar el enemigo. Intentá continuar nuevamente.';
+
+        console.error('Error al cargar el enemigo:', error);
+    });
+}
+
+function finalizarPartida () {
+    zonaRecompensas.hidden = true;
+    zonaCombate.hidden = true;
+    resultadoJuego.hidden = false;
+
+    document.querySelector('#tituloResultado').innerHTML =
+        '¡Victoria!';
+
+    document.querySelector('#mensajeResultado').innerHTML =
+        '¡Superaste los tres niveles y derrotaste a todos los enemigos!';
 }

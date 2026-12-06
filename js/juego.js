@@ -213,6 +213,7 @@ const vidaEnemigo = document.querySelector('#vidaEnemigo');
 //botones del combate
 const ataqueBasico = document.querySelector('#ataqueBasico');
 const habilidadEspecial = document.querySelector('#habilidadEspecial');
+const botonesInventario = document.querySelector ('#objetosDisponibles')
 
 zonaCombate.hidden = true;
 
@@ -396,7 +397,24 @@ ataqueBasico.addEventListener('click', function () {
 
     //A ese numero aleatorio le sumo el daño base
     const resultadoDado = tirarDado ();
-    const daño = 5 + mejoraDaño + resultadoDado;
+    let daño = 5 + mejoraDaño + resultadoDado;
+
+    //POCION DE FUERZA: Se realiza más daño
+    if (pocionFuerzaActiva) {
+        const dadoExtraUno = tirarDado();
+        const dadoExtraDos = tirarDado();
+
+        daño = 8 + dadoExtraUno + dadoExtraDos;
+
+        pocionFuerzaActiva = false;
+
+        mensajeCombate.textContent =
+        `¡Poción de fuerza! Sacaste ${dadoExtraUno} y ${dadoExtraDos}. Hiciste ${daño} puntos de daño.`;
+
+    } else {
+        mensajeCombate.textContent =
+            `Sacaste ${resultadoDado} en el dado. ¡Hiciste ${daño} puntos de daño!`;
+    }
 
     //Resto el daño a la vida del enemigo
     vidaActualEnemigo -= daño;
@@ -478,7 +496,7 @@ habilidadEspecial.addEventListener ('click', function () {
             habilidadEspecial.disabled = true;
 
             mensajeCombate.textContent =
-            '¡Escudo mágico! El próximo daño que recibas se reducirá a la mitad.';
+            '¡Escudo mágico! El próximo daño que recibas se reducirá.';
                 
         break;
     }
@@ -490,6 +508,76 @@ function actualizarBotonHabilidad() {
         habilidadEspecial.disabled = vidaActualJugador >= vidaMaximaJugador;
     }
 }
+
+//=========== OBJETOS CONSUMIBLES ===========
+
+function mostrarInventario () {
+
+    //Limpio los botones anteriores
+    botonesInventario.innerHTML = '';
+
+    //Creo un boton por cada objeto que tenga el jugador
+    for (let i = 0; i < inventario.length; i++) {
+        const objeto = inventario[i];
+
+        const boton = document.createElement('button');
+        boton.type = 'button';
+        boton.className = 'btn btn-secondary';
+        boton.textContent = objeto.nombre;
+
+        boton.addEventListener('click', function () {
+            usarObjeto(i);
+        });
+
+        botonesInventario.appendChild(boton);
+    }
+}
+
+function usarObjeto(indiceObjeto) {
+
+    // No permito usar objetos fuera del turno del jugador
+    if (ataqueBasico.disabled) {
+        return;
+    }
+
+    const objeto = inventario[indiceObjeto];
+
+    // Si no existe un objeto en esa posición, no hago nada
+    if (!objeto) {
+        return;
+    }
+
+    switch (objeto.id) {
+        case 'pocionVida':
+            vidaActualJugador = vidaMaximaJugador;
+            vidaJugador.textContent = vidaActualJugador;
+
+            mensajeCombate.textContent =
+                'Usaste la poción de vida y recuperaste toda tu vida.';
+            break;
+
+        case 'pocionInvisibilidad':
+            pocionInvisibilidadActiva = true;
+
+            mensajeCombate.textContent =
+                'Usaste la poción de invisibilidad. Evitarás el próximo ataque del enemigo.';
+            break;
+
+        case 'pocionFuerza':
+            pocionFuerzaActiva = true;
+
+            mensajeCombate.textContent =
+                'Usaste la poción de fuerza. Tu próximo ataque hará más daño.';
+            break;
+    }
+
+    // El objeto se consume y desaparece del inventario
+    inventario.splice(indiceObjeto, 1);
+    mostrarInventario();
+
+    // No llamo a finalizarTurnoJugador(): usar el objeto no termina el turno
+}
+
 
 // =========== CAMBIO DE TURNOS ===========
 
@@ -547,18 +635,27 @@ function atacarJugador () {
         dadoExtraEnemigo = false;
     }
 
-    //La habilidad de itsuri reduce a la mitad el daño recibido
+    //La habilidad de itsuri reduce el daño recibido
     if (escudoActivo) {
-    if (mejoraHabilidad === 0) {
-        daño = Math.ceil(daño / 2);
-    } else if (mejoraHabilidad === 1) {
-        daño = Math.ceil(daño / 4);
-    } else {
-        daño = 0;
+        if (mejoraHabilidad === 0) {
+            daño = Math.ceil(daño / 2);
+        } else if (mejoraHabilidad === 1) {
+            daño = Math.ceil(daño / 4);
+        } else {
+            daño = 0;
+        }
+
+        escudoActivo = false;
     }
 
-    escudoActivo = false;
-}
+    //POCION DE INVISIBILIDAD: evito el daño total
+    if (pocionInvisibilidadActiva) {
+        daño = 0;
+        pocionInvisibilidadActiva = false;
+
+        mensajeCombate.innerHTML =
+            'La invisibilidad evitó el ataque del enemigo.';
+    }
 
     // Resto el daño recibido a la vida del jugador, lo muestro y compruebo que no haya sido derrotado
     vidaActualJugador -= daño;
@@ -696,6 +793,7 @@ function elegirRecompensa(recompensa) {
         }
     } else {
         inventario.push(recompensa);
+        mostrarInventario();
     }
 
     // Evita que se puedan elegir otras recompensas

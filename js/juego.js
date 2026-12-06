@@ -64,7 +64,7 @@ const recompensas = [
     {
         id: 'pocionVida',
         nombre: 'pocion de vida',
-        descripcion: 'Restaura toda tu vida al usarla',
+        descripcion: 'Restaura toda tu vida al usarla, se consume con el uso',
         tipo: 'consumible',
         imagenSrc: 'img/juego/recompensas/pocion-vida.png',
         imagenAlt: 'Ilustración de una poción roja',
@@ -72,7 +72,7 @@ const recompensas = [
     {
         id: 'pocionInvisibilidad',
         nombre: 'pocion de invisibilidad',
-        descripcion: 'Evita el próximo ataque del enemigo',
+        descripcion: 'Evita el próximo ataque del enemigo, se consume con el uso',
         tipo: 'consumible',
         imagenSrc: 'img/juego/recompensas/pocion-invi.png',
         imagenAlt: 'Ilustración de una poción celeste',
@@ -80,7 +80,7 @@ const recompensas = [
     {
         id: 'pocionFuerza',
         nombre: 'pocion de fuerza',
-        descripcion: 'Tu próximo ataque hace 8 + 2d6 de daño',
+        descripcion: 'Tu próximo ataque hace 8 + 2d6 de daño, se consume con el uso',
         tipo: 'consumible',
         imagenSrc: 'img/juego/recompensas/pocion-fuerza.png',
         imagenAlt: 'Ilustración de una pocion naranja',
@@ -120,7 +120,7 @@ let mejoraHabilidad = 0;
 //inventario de objetos consumibles
 let inventario = [];
 
-let recompensaElegida = false;
+let recompensasElegidas = [];
 
 //Efectos de pociones (objetos consumibles)
 let pocionFuerzaActiva = false;
@@ -227,7 +227,7 @@ btnComenzar.addEventListener ('click', async function (){
     habilidadEspecial.disabled = false;
     
     // Inicializo la vida del jugador
-    vidaActualJugador = datosJugador.vidaMaxima;
+    vidaActualJugador = vidaMaximaJugador;
 
     seleccionPersonaje.hidden = true;
     zonaCombate.hidden = false;
@@ -273,8 +273,8 @@ async function cargarEnemigo() {
     ////Según el nivel cambia la cantidad de vida que tiene el enemigo, entonces determino ese rango
     const vidaPorNivel = {
         1: {minimo: 20, maximo: 30},
-        2: {minimo: 40, maximo: 60},
-        3: {minimo: 80, maximo: 100},
+        2: {minimo: 30, maximo: 50},
+        3: {minimo: 60, maximo: 80},
     };
 
     //Como la API tiene un sistema de dificultades propios lo utilizo para que las criaturas que se muestren sean pertinentes al nivel en el que estamos (por ejemplo, que no aparezca un dragon con 20 de vida en el nivel uno). Es una regla para mantener la coherencia con el juego y no tanto para la funcionalidad.
@@ -491,7 +491,7 @@ habilidadEspecial.addEventListener ('click', function () {
         case 'mago':
         
             escudoActivo = true;
-            escudoRecarga = 4;
+            escudoRecarga = 3;
 
             habilidadEspecial.disabled = true;
 
@@ -625,8 +625,8 @@ function finalizarTurnoJugador() {
 function atacarJugador () {
 
     //con esta variable voy aumentando el daño base que hace el enemigo por nivel.
-    //nivel 1: 3 + 1d6, Nivel 2: 6 + 1d6, Nivel 3: 9 + 1d6
-    const dañoBase = nivelActual * 3;
+    //nivel 1: 3 + 1d6, Nivel 2: 4 + 1d6, Nivel 3: 6 + 1d6
+    const dañoBase = nivelActual * 2;
     let daño = tirarDado() + dañoBase;
 
     //La habilidad especial de Vind hace que el enemigo tire un dado extra
@@ -697,7 +697,7 @@ function mostrarRecompensas () {
 
     const opcionesRecompensas = document.querySelector ('#opcionesRecompensas');
 
-    recompensaElegida = false;
+    recompensasElegidas = [];
 
     //Mezclo las recompensas y tomo tres distintas
     const recompensasDisponibles = [...recompensas];
@@ -736,29 +736,36 @@ function mostrarRecompensas () {
         //capturo el botón que acabo de crear como tarjeta
         const tarjetaRecompensa = tarjeta.querySelector('.juego-card');
 
-        // Al hacer click, envío la recompensa correspondiente
+        // Al hacer click, selecciono la recompensa correspondiente
         tarjetaRecompensa.addEventListener('click', function () {
 
-            // Quito las clases anteriores de todas las tarjetas
-            const tarjetasRecompensas = opcionesRecompensas.querySelectorAll('.juego-card');
-
-            for (let otraTarjeta of tarjetasRecompensas) {
-                otraTarjeta.classList.remove('seleccionado');
-                otraTarjeta.classList.remove('atenuado');
-                otraTarjeta.setAttribute('aria-pressed', 'false');
-
-                // Atenúo las tarjetas que no fueron elegidas
-                if (otraTarjeta !== tarjetaRecompensa) {
-                    otraTarjeta.classList.add('atenuado');
-                }
+            // Evito elegir más de dos recompensas
+            if (recompensasElegidas.length >= 2) {
+                return;
             }
 
-            // Marco la tarjeta elegida
+            // Evito elegir dos veces la misma recompensa
+            if (recompensasElegidas.includes(recompensa.id)) {
+                return;
+            }
+
+            // Guardo la recompensa elegida
+            recompensasElegidas.push(recompensa.id);
+
+            // Marco la tarjeta como seleccionada
             tarjetaRecompensa.classList.add('seleccionado');
             tarjetaRecompensa.setAttribute('aria-pressed', 'true');
 
+            // Deshabilito solamente la tarjeta elegida
+            tarjetaRecompensa.disabled = true;
+
+            // Aplico el efecto de la recompensa
             elegirRecompensa(recompensa);
-            avanzarNivel ();
+
+            // Si ya eligió dos, avanzo al siguiente nivel
+            if (recompensasElegidas.length === 2) {
+                avanzarNivel();
+            }
         });
 
         // Agrego la tarjeta al contenedor
@@ -767,13 +774,6 @@ function mostrarRecompensas () {
 }
 
 function elegirRecompensa(recompensa) {
-
-    //Esta función evita que se presione dos veces el boton de recompensas
-    if (recompensaElegida) {
-    return;
-    }
-
-    recompensaElegida = true;
 
     if (recompensa.tipo === 'permanente') {
         switch (recompensa.id) {
@@ -794,13 +794,6 @@ function elegirRecompensa(recompensa) {
     } else {
         inventario.push(recompensa);
         mostrarInventario();
-    }
-
-    // Evita que se puedan elegir otras recompensas
-    const botonesRecompensa = document.querySelectorAll('#opcionesRecompensas button');
-
-    for (let boton of botonesRecompensa) {
-        boton.disabled = true;
     }
 }
 
@@ -834,6 +827,10 @@ function avanzarNivel () {
         console.error('Error al cargar el enemigo:', error);
     });
 }
+
+/*============================
+        FIN DEL JUEGO
+=============================*/
 
 function finalizarPartida () {
     zonaRecompensas.hidden = true;

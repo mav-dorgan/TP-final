@@ -42,7 +42,77 @@
         </header>
 
         <main class="container">
-           
+            <section>
+                <h2>Compartí tu fanart!</h2>
+                <p>¡A través de este formulario vas a poder subir tu ilustración inspirada en El Eclipse Eterno a la galería de arte! Tene en cuenta que esta va a quedar publicada de manera permanente</p>
+
+                <form id="formularioFanart" novalidate>
+                    <!--campo para adjuntar la imagen-->
+                    <div class="mb-3">
+                        <label for="imagenFanart" class="form-label">
+                        Subí tu imagen aca
+                        </label>
+
+                        <input type="file" class="form-control" id="imagenFanart" name="imagenFanart" accept="image/*" required>
+                        <small>Formatos permitidos: JPG, PNG o WebP. Tamaño máximo: 5 MB.</small>
+                    </div>
+
+                    <!--Campo para la descripción-->
+                    <div class="mb-3">
+                        <label for="descripcionFanart" class="form-label">
+                            Descripción (opcional)
+                        </label>
+
+                        <textarea class="form-control" id="descripcionFanart" rows="3" maxlength="100" placeholder="Dejanos una breve descripción de tu obra..."></textarea>
+                        <small>Máximo 100 caracteres</small>
+                    </div>
+
+
+                    <fieldset class="mb-3">
+                        <legend>
+                            ¿Qué personajes aparecen en tu fanart?
+                        </legend>
+
+                        <div class="form-check">
+                            <input type="checkbox" class="form-check-input" id="cala">
+                            <label for="vind" class="form-check-label">Cala</label>
+                        </div>
+
+                        <div class="form-check">
+                            <input type="checkbox" class="form-check-input" id="itsuri">
+                            <label for="vind" class="form-check-label">Itsuri</label>
+                        </div>
+
+                        <div class="form-check">
+                            <input type="checkbox" class="form-check-input" id="jakho">
+                            <label for="vind" class="form-check-label">Jakho</label>
+                        </div>
+
+                        <div class="form-check">
+                            <input type="checkbox" class="form-check-input" id="kellen">
+                            <label for="vind" class="form-check-label">Kellen</label>
+                        </div>
+
+                        <div class="form-check">
+                            <input type="checkbox" class="form-check-input" id="nephir">
+                            <label for="vind" class="form-check-label">Nephir</label>
+                        </div>
+
+                        <div class="form-check">
+                            <input type="checkbox" class="form-check-input" id="valtail">
+                            <label for="vind" class="form-check-label">Valtail</label>
+                        </div>
+
+                        <div class="form-check">
+                            <input type="checkbox" class="form-check-input" id="vind">
+                            <label for="vind" class="form-check-label">Vind</label>
+                        </div>
+                    </fieldset>
+
+                    <!-- Botón de enviar -->
+                    <button type="submit" class="btn btn-primary">Publicar fanart</button>
+                </form>
+            </section>
         </main>
 
         <footer>

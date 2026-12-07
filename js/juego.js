@@ -58,7 +58,7 @@ const recompensas = [
         nombre: 'Mejora de habilidad',
         descripcion: '',
         tipo: 'permanente',
-        imagenSrc: 'img/juego/recompensas/mejora-daño.png',
+        imagenSrc: 'img/juego/recompensas/mejora-habilidad.png',
         imagenAlt: 'Ilustración de un libro mágico',
     },
     {

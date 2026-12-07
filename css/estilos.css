@@ -37,7 +37,14 @@
 
 /*============ IMAGENES =======================*/
 
-#imagenEnemigo {
+.personaje-card img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 1rem;
+}
+
+#imagenEnemigo, #imagenJugador{
     width: 12rem;
     aspect-ratio: 1 / 1;
     object-fit: contain;

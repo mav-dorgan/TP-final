@@ -47,6 +47,18 @@
                 <p>¡A través de este formulario vas a poder subir tu ilustración inspirada en El Eclipse Eterno a la galería de arte! Tene en cuenta que esta va a quedar publicada de manera permanente</p>
 
                 <form id="formularioFanart" novalidate>
+
+                    <label for="nombreFanart" class="form-label">Nombre o usuario de Instagram</label>
+                    <input
+                        type="text"
+                        id="nombreFanart"
+                        name="nombreFanart"
+                        class="form-control"
+                        placeholder="Tu nombre o @usuario"
+                        required
+                    >
+                    <span id="errorNombre" class="text-danger d-block"></span>
+
                     <!--campo para adjuntar la imagen-->
                     <div class="mb-3">
                         <label for="imagenFanart" class="form-label">
@@ -55,16 +67,20 @@
 
                         <input type="file" class="form-control" id="imagenFanart" name="imagenFanart" accept="image/*" required>
                         <small>Formatos permitidos: JPG, PNG o WebP. Tamaño máximo: 5 MB.</small>
+
+                        <span id="errorImagen" class="text-danger d-block"></span>
                     </div>
 
                     <!--Campo para la descripción-->
                     <div class="mb-3">
                         <label for="descripcionFanart" class="form-label">
-                            Descripción (opcional)
+                            Descripción
                         </label>
 
-                        <textarea class="form-control" id="descripcionFanart" rows="3" maxlength="100" placeholder="Dejanos una breve descripción de tu obra..."></textarea>
+                        <textarea class="form-control" id="descripcionFanart" rows="3" maxlength="100" placeholder="Dejanos una breve descripción de tu obra..." required></textarea>
                         <small>Máximo 100 caracteres</small>
+
+                        <span id="errorDescripcion" class="text-danger d-block"></span>
                     </div>
 
 
@@ -108,7 +124,13 @@
                             <label for="vind" class="form-check-label">Vind</label>
                         </div>
                     </fieldset>
+                    <span id="errorPersonajes" class="text-danger d-block"></span>
 
+                    <!--Este p se rellena si hay errores-->
+                    <p id="errorGeneral" class="text-danger" role="alert"></p>
+                    <!-- Este p se rellena cuando se envia exitosamente el form-->
+                    <p id="mensajeExito" class="text-success" role="status"></p>
+                    
                     <!-- Botón de enviar -->
                     <button type="submit" class="btn btn-primary">Publicar fanart</button>
                 </form>
@@ -118,5 +140,6 @@
         <footer>
             <p>&copy; Dorgan, Mav - Trabajo Práctico Final 2026 — Universidad Nacional de las Artes, Informática General.</p>
         </footer>
+        <script src="../js/comunidad.js"></script>
     </body>
 </html>

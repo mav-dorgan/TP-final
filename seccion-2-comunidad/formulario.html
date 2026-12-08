@@ -90,37 +90,37 @@
                         </legend>
 
                         <div class="form-check">
-                            <input type="checkbox" class="form-check-input" id="cala">
+                            <input type="checkbox" class="form-check-input" name="personajes" id="cala">
                             <label for="vind" class="form-check-label">Cala</label>
                         </div>
 
                         <div class="form-check">
-                            <input type="checkbox" class="form-check-input" id="itsuri">
+                            <input type="checkbox" class="form-check-input" name="personajes" id="itsuri">
                             <label for="vind" class="form-check-label">Itsuri</label>
                         </div>
 
                         <div class="form-check">
-                            <input type="checkbox" class="form-check-input" id="jakho">
+                            <input type="checkbox" class="form-check-input" name="personajes" id="jakho">
                             <label for="vind" class="form-check-label">Jakho</label>
                         </div>
 
                         <div class="form-check">
-                            <input type="checkbox" class="form-check-input" id="kellen">
+                            <input type="checkbox" class="form-check-input" name="personajes" id="kellen">
                             <label for="vind" class="form-check-label">Kellen</label>
                         </div>
 
                         <div class="form-check">
-                            <input type="checkbox" class="form-check-input" id="nephir">
+                            <input type="checkbox" class="form-check-input" name="personajes" id="nephir">
                             <label for="vind" class="form-check-label">Nephir</label>
                         </div>
 
                         <div class="form-check">
-                            <input type="checkbox" class="form-check-input" id="valtail">
+                            <input type="checkbox" class="form-check-input" name="personajes" id="valtail">
                             <label for="vind" class="form-check-label">Valtail</label>
                         </div>
 
                         <div class="form-check">
-                            <input type="checkbox" class="form-check-input" id="vind">
+                            <input type="checkbox" class="form-check-input" name="personajes" id="vind">
                             <label for="vind" class="form-check-label">Vind</label>
                         </div>
                     </fieldset>
@@ -130,9 +130,10 @@
                     <p id="errorGeneral" class="text-danger" role="alert"></p>
                     <!-- Este p se rellena cuando se envia exitosamente el form-->
                     <p id="mensajeExito" class="text-success" role="status"></p>
-                    
+
                     <!-- Botón de enviar -->
-                    <button type="submit" class="btn btn-primary">Publicar fanart</button>
+                    <button type="submit" class="btn btn-primary" id="enviarFanart">Publicar fanart</button>
+                    <p id="mensajeCarga" role="status" aria-live="polite"></p>
                 </form>
             </section>
         </main>
@@ -140,6 +141,8 @@
         <footer>
             <p>&copy; Dorgan, Mav - Trabajo Práctico Final 2026 — Universidad Nacional de las Artes, Informática General.</p>
         </footer>
+        <!--Link al servidor de almacenamiento de imagenes-->
+        <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
         <script src="../js/comunidad.js"></script>
     </body>
 </html>

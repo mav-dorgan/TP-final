@@ -22,22 +22,43 @@
     </head>
     <body>
         <header>
-            <nav>
-                <ul>
-                    <li><a href="../index.html">Inicio</a></li>
-                    <li><a href="../juego.html">Jugar</a></li>
-                    <li><a href="#">Historia</a>
-                        <ul>
-                            <li><a href=index.html>Personajes</a></li>
-                            <li><a href=sesiones.html>Sesiones</a></li>
-                        </ul></li>
-                    <li><a href="#">Comunidad</a>
-                        <ul>
-                            <li><a href=../seccion-2-comunidad/index.html>Galeria de arte</a></li>
-                            <li><a href=../seccion-2-comunidad/formulario.html>Subí tu fanart!</a></li>
-                        </ul></li>
-                    <li><a href="../creditos.html">Creditos</a></li> 
-                </ul>             
+            <nav class="navbar navbar-expand-lg">
+                <a class="navbar-brand" href="../index.html">El Eclipse Eterno - Celestia</a>
+
+                <button class="navbar-toggler" type="button"
+                        data-bs-toggle="collapse" data-bs-target="#menuNav"
+                        aria-controls="menuNav" aria-expanded="false"
+                        aria-label="Abrir navegación">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="menuNav">
+                    <ul class="navbar-nav ms-auto">
+
+                        <li class="nav-item"><a class="nav-link" href="../index.html">Inicio</a></li>
+                        <li class="nav-item"><a class="nav-link" href="../juego.html">Jugar</a></li>
+
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#"
+                            role="button" data-bs-toggle="dropdown">Historia</a>
+
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="index.html">Personajes</a></li>
+                                <li><a class="dropdown-item" href="sesiones.html">Sesiones</a></li>
+                            </ul>
+                        </li>
+
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#"
+                            role="button" data-bs-toggle="dropdown">Comunidad</a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="../seccion-2-comunidad/index.html">Galeria de arte</a></li>
+                                <li><a class="dropdown-item" href="../seccion-2-comunidad/formulario.html">Subí tu fanart!</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item"><a class="nav-link" href="../creditos.html">Creditos</a></li> 
+                    </ul>   
+                </div>          
             </nav>
         </header>
 
@@ -203,5 +224,7 @@
         <footer>
             <p>&copy; Dorgan, Mav - Trabajo Práctico Final 2026 — Universidad Nacional de las Artes, Informática General.</p>
         </footer>
+        <!-- Bootstrap JavaScript -->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
     </body>
 </html>

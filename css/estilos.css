@@ -4,11 +4,6 @@
     border-radius: 1rem;
 }
 
-.multi-column {
-  column-count: 3; /* Number of columns */
-  column-gap: 20px; /* Gap between columns */
-}
-
 /*============================
         JUEGO DE COMBATE
 =============================*/

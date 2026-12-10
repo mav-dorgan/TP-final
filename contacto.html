@@ -94,7 +94,7 @@
                         class="form-control"
                         placeholder="tuEmail@mail.com"
                         maxlength="100">
-                        <span id="errorEmail"></span>
+                        <span id="errorEmail" class="text-danger d-block"></span>
                     </section>
 
                     <!--Asunto-->
@@ -107,7 +107,7 @@
                             <option value="propuesta">Propuesta</option>
                             <option value="otro">Otro</option>
                         </select>
-                        <span id="errorAsunto"></span>
+                        <span id="errorAsunto" class="text-danger d-block"></span>
                     </section>
 
                     <!--mensaje-->
@@ -121,6 +121,7 @@
                         maxlength="1000"
                         placeholder="Dejanos tu mensaje...">
                         </textarea>
+                        <span id="errorMensaje" class="text-danger d-block"></span>
                         <small>Máximo 300 caracteres</small>
                     </section>
 

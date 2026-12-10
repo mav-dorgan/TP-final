@@ -19,9 +19,11 @@ const errorMensaje = document.getElementById("errorMensaje");
 const errorGeneral = document.getElementById("errorGeneral");
 const mensajeExito = document.getElementById("mensajeExito");
 
+const btnEnviar = document.getElementById("btnEnviar");
+
 //========= VALIDACIÓN DEL FORMULARIO =============
 
-formulario.addEventListener ("submit", (evento) =>{
+formulario.addEventListener ("submit", async (evento) =>{
 
     //Evito el envio automatico
     evento.preventDefault();
@@ -97,5 +99,50 @@ formulario.addEventListener ("submit", (evento) =>{
     if (hayErrores) {
         errorGeneral.textContent =
             "Hay campos mal completados. Revisá los errores indicados.";
+            return
+    } else {
+
+    // Evito que se envíe el formulario más de una vez
+    btnEnviar.disabled = true;
+    }
+    try {
+
+        const datosFormulario = new FormData(formulario); //reúne los datos de los campos del formulario
+
+        // Envío los datos sin espacios innecesarios al principio y al final
+        datosFormulario.set("nombre", nombreIngresado);
+        datosFormulario.set("email", emailIngresado);
+        datosFormulario.set("mensaje", mensajeIngresado);
+
+        // Envío los datos a Formspree
+        const respuesta = await fetch(formulario.action, {
+            method: "POST",
+            body: datosFormulario,
+            headers: {
+                "Accept": "application/json"
+            }
+        });
+
+        // Proceso la respuesta del servicio
+        const resultado = await respuesta.json();
+
+        if (respuesta.ok) {
+            mensajeExito.textContent =
+                "¡Tu mensaje fue enviado con éxito!";
+
+            formulario.reset();
+
+        } else {
+            errorGeneral.textContent =
+                "No se pudo enviar el mensaje. Revisá los datos e intentá nuevamente.";
+        }
+
+    } catch (error) {
+        errorGeneral.textContent =
+            "Ocurrió un problema de conexión. Intentá nuevamente.";
+
+    } finally {
+        // Vuelvo a habilitar el botón
+        btnEnviar.disabled = false;
     }
 })

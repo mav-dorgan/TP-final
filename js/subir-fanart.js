@@ -200,6 +200,7 @@ async function subirImagen (imagen, nombre, descripcion, personajes) {
 
             envioExitoso = true;
 
+            nombreFanart.disabled = false;
             imagenFanart.disabled = false;
             descripcionFanart.disabled = false;
 

@@ -64,17 +64,73 @@
 
         <main class="container">
             <section>
-            <h2>Galería de la comunidad</h2>
-            <p>Nuestra comunidad esta llena de grandes artistas con increíbles dibujos que queríamos destacar! Si tenes un dibujo para compartir podes subirlo desde <a href="formulario.html">aquí!</a> </p>
+                <h2>Galería de la comunidad</h2>
+                <p>Nuestra comunidad esta llena de grandes artistas con increíbles dibujos que queríamos destacar! Si tenes un dibujo para compartir podes subirlo desde <a href="formulario.html">aquí!</a> </p>
+                <p>Hace click en cualquiera de las imágenes para agrandarla y ver más información</p>
+                <p id="mensajeGaleria" role="status" aria-live="polite">
+                    Cargando ilustraciones...
+                </p>
 
-            <p id="mensajeGaleria" role="status" aria-live="polite">
-                Cargando ilustraciones...
-            </p>
+                <div id="contenedorGaleria" class="row g-3">
+                    <!-- Las ilustraciones se agregarán desde JavaScript -->
+                </div>
+            </section>
 
-            <div id="contenedorGaleria">
-                <!-- Las ilustraciones se agregarán desde JavaScript -->
-            </div>
-</section>
+            <!--Ventana ampliada de la galeria hecha con Bootstrap-->
+
+            <div class="modal fade" id="galeriaModal" tabindex="-1"
+            aria-labelledby="tituloGaleriaModal" aria-hidden="true">
+            <!--modal identifica el componente como una ventana modal, tabindex-1 permite que Bootstrap gestione el foco del modal-->
+            <article class="modal-dialog modal-xl modal-dialog-centered">
+                <!--modal-dialog: define el contenedor de la ventana
+                modal-xl: establece el tamaño extra grande y centered lo centra verticalmente-->
+                
+                <div class="modal-content">
+                    <!--modal-content: contiene el contenido visible del modal-->
+
+                    <section class="modal-header">
+                        <h2 class="modal-title fs-5" id="tituloGaleriaModal">
+                            Galería de la comunidad
+                        </h2>
+                        <!--fs-5: es un tamaño de fuente de Bootstrap-->
+
+                        <button type="button" class="btn-close"
+                                data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                                <!--Los atributos aria-label y aria-labelledby son atributos de accesibilidad. Permiten que los lectores de pantalla identifiquen los controles y sus nombres.-->
+                    </section>
+                    <!-- Carrusel -->
+                    <div id="carruselGaleria" class="carousel slide">
+                        <!--carousel: Identifica el componente como carrusel
+                        slide: habilita la transicion entre diapositivas-->
+
+                        <div class="carousel-inner" id="contenidoCarrusel">
+                            <!--carousel-inner: contiene todas las diapositivas-->
+
+                            <!-- Las imágenes ampliadas se agregarán desde JavaScript -->
+                        
+                        </div>
+
+                        <!-- Flecha anterior -->
+                        <button class="carousel-control-prev" type="button"
+                                data-bs-target="#carruselGaleria" data-bs-slide="prev">
+                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Anterior</span>
+                        </button>
+                        
+
+
+                        <!-- Flecha siguiente -->
+                        <button class="carousel-control-next" type="button"
+                                data-bs-target="#carruselGaleria" data-bs-slide="next">
+                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Siguiente</span>
+                        </button>
+
+                    </div>
+                    
+                </div>
+            </article>
+
         </main>
 
         <footer>
@@ -87,7 +143,7 @@
         <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
         <!-- JavaScript de la galería -->
-        <script src="../js/galeria.js"></script>
+        <script src="../js/galeria-fanart.js"></script>
     
     </body>
 </html>

@@ -77,7 +77,8 @@
                         name="nombreFanart"
                         class="form-control"
                         placeholder="Tu nombre o @usuario"
-                        required
+                        minlength="2"
+                        maxlength="40"
                     >
                     <span id="errorNombre" class="text-danger d-block"></span>
 
@@ -87,7 +88,7 @@
                         Subí tu imagen aca
                         </label>
 
-                        <input type="file" class="form-control" id="imagenFanart" name="imagenFanart" accept="image/*" required>
+                        <input type="file" class="form-control" id="imagenFanart" name="imagenFanart" accept="image/*">
                         <small>Formatos permitidos: JPG, PNG o WebP. Tamaño máximo: 5 MB.</small>
 
                         <span id="errorImagen" class="text-danger d-block"></span>
@@ -99,7 +100,7 @@
                             Descripción
                         </label>
 
-                        <textarea class="form-control" id="descripcionFanart" rows="3" maxlength="100" placeholder="Dejanos una breve descripción de tu obra..." required></textarea>
+                        <textarea class="form-control" id="descripcionFanart" rows="3" maxlength="100" placeholder="Dejanos una breve descripción de tu obra..."></textarea>
                         <small>Máximo 100 caracteres</small>
 
                         <span id="errorDescripcion" class="text-danger d-block"></span>

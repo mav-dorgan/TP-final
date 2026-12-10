@@ -79,7 +79,8 @@
                             name="nombre"
                             class="form-control"
                             placeholder="Tu nombre o @usuario"
-                            required>
+                            minlength="2"
+                            maxlength="40">
                         <span id="errorNombre" class="text-danger d-block"></span>
                     </section>
 
@@ -91,7 +92,8 @@
                         id="email"
                         name="email"
                         class="form-control"
-                        placeholder="tuEmail@mail.com">
+                        placeholder="tuEmail@mail.com"
+                        maxlength="100">
                         <span id="errorEmail"></span>
                     </section>
 
@@ -114,8 +116,9 @@
                         <textarea
                         id="mensaje"
                         class="form-control"
-                        rows="3"
-                        maxlength="300"
+                        rows="5"
+                        minlength="10"
+                        maxlength="1000"
                         placeholder="Dejanos tu mensaje...">
                         </textarea>
                         <small>Máximo 300 caracteres</small>

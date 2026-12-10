@@ -1,4 +1,5 @@
-//En este JS se encuentra el código relacionado a la pagina del formulario y a la galeria de arte ya que ambas estan conectadas.
+//En este JS se encuentra el código relacionado a la pagina del formulario.
+//La galeria que rescata la informacion del servidor tiene su js aparte para evitar problemas de carga.
 
 //========= CONEXION CON EL SERVIDOR DE ALMACENAMIENTO ============
 
@@ -131,7 +132,7 @@ formularioFanart.addEventListener ("submit", async function (evento) {
         } finally {
             // Vuelvo a habilitar el botón cuando termina el intento
             botonEnviar.disabled = false;
-            botonEnviar.textContent = "Enviar ilustración";
+            mensajeCarga.textContent = "";
 
             //Si el envio fue exitoso cambio el boton para restartear el formulario, sino lo mantengo como esta
             if (envioExitoso) {
@@ -198,6 +199,14 @@ async function subirImagen (imagen, nombre, descripcion, personajes) {
                 "¡Tu imagen fue enviada con éxito! Revisá la página de galería para encontrarla.";
 
             envioExitoso = true;
+
+            imagenFanart.disabled = false;
+            descripcionFanart.disabled = false;
+
+            document.querySelectorAll('input[name="personajes"]').forEach(function (personaje) {
+                personaje.disabled = false;
+            });
+
             formularioFanart.reset();
 
     } catch (error) {

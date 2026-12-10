@@ -63,7 +63,18 @@
         </header>
 
         <main class="container">
+            <section>
+            <h2>Galería de la comunidad</h2>
+            <p>Nuestra comunidad esta llena de grandes artistas con increíbles dibujos que queríamos destacar! Si tenes un dibujo para compartir podes subirlo desde <a href="formulario.html">aquí!</a> </p>
 
+            <p id="mensajeGaleria" role="status" aria-live="polite">
+                Cargando ilustraciones...
+            </p>
+
+            <div id="contenedorGaleria">
+                <!-- Las ilustraciones se agregarán desde JavaScript -->
+            </div>
+</section>
         </main>
 
         <footer>
@@ -71,5 +82,12 @@
         </footer>
         <!-- Bootstrap JavaScript -->
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+        
+        <!-- Biblioteca de Supabase -->
+        <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+        <!-- JavaScript de la galería -->
+        <script src="../js/galeria.js"></script>
+    
     </body>
 </html>

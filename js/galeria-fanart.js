@@ -63,7 +63,7 @@ async function cargarGaleria() {
             const miniatura = document.createElement("img");
             miniatura.src = ilustracion.imagen_url;
             miniatura.alt = "Ilustración de " + ilustracion.nombre;
-            miniatura.classList.add("img-fluid", "w-100");
+            miniatura.classList.add("img-fluid", "w-100", "galeriaMiniatura");
 
             //agrego al HTML el boton con la imagen y esto se repite por cada ilustracion que tengo
             botonImagen.appendChild(miniatura);

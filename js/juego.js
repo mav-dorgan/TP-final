@@ -533,7 +533,7 @@ function mostrarInventario () {
 
         const boton = document.createElement('button');
         boton.type = 'button';
-        boton.className = 'btn btn-secondary';
+        boton.className = 'btn btn-secondary btnRecompensa';
         boton.textContent = objeto.nombre;
 
         boton.addEventListener('click', function () {

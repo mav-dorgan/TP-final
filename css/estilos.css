@@ -530,17 +530,27 @@ footer {
 }
 
 /* Carrusel */
+
 #galeriaModal .carousel-inner {
-    max-height: 75vh;
+    width: 75%;
+    max-height: 85vh;
+    overflow-y: auto;
 }
 
-/* Imágenes */
 #galeriaModal .carousel-item img {
+    margin: 0;
     display: block;
     width: 100%;
-    height: 70vh;
+    max-height: 65vh;
     object-fit: contain;
 }
+
+#galeriaModal .galeriaArtista,
+#galeriaModal .galeriaDescripcion {
+    color: var(--color-fondo);
+    text-align: center;
+}
+
 /*===========================================
     ADAPTACIÓN A PANTALLAS (MOBILE FIRST)
 =============================================*/

@@ -78,6 +78,9 @@ a:hover {
     color: var(--color-cobre);
 }
 
+.pagina-juego, .pagina-creditos {
+    min-height: 85vh;
+}
 
 /*========================
     NAVEGACIÓN
@@ -90,8 +93,9 @@ a:hover {
 .navbar-brand {
     color: var(--color-texto);
     font-family: var(--fuente-titulos);
-    font-size: 1.6rem;
+    font-size: 2rem;
     font-weight: 700;
+    margin-left: 1rem;
 }
 
 .navbar-brand:hover,

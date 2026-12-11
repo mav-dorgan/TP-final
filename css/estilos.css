@@ -33,6 +33,10 @@ body {
     line-height: 1.6;
 }
 
+.container {
+    padding: 1rem;
+}
+
 /* Conserva el comportamiento de las secciones
    que JavaScript muestra y oculta. */
 [hidden] {
@@ -73,6 +77,7 @@ a {
 a:hover {
     color: var(--color-cobre);
 }
+
 
 /*========================
     NAVEGACIÓN
@@ -124,8 +129,9 @@ section > h2 {
     padding-bottom: 0.5rem;
 }
 
-article {
-    margin-bottom: 1.5rem;
+img {
+    border-radius: 1rem;
+    box-shadow: 0 0.2rem 0.6rem rgb(57 53 47 / 10%);
 }
 
 /*========================
@@ -133,6 +139,7 @@ article {
 ==========================*/
 
 .card {
+    padding: 1rem;
     background-color: var(--color-tarjeta);
     border: none;
     border-radius: 0.75rem;
@@ -144,6 +151,8 @@ article {
     color: var(--color-azul);
     font-family: var(--fuente-titulos);
     font-weight: 700;
+    margin-bottom: 0;
+    padding: 1.25rem 1.25rem 0;
 }
 
 .card-body {
@@ -151,9 +160,21 @@ article {
 }
 
 .imgPersonaje {
-    margin:auto;
+    display: block;
     width: 80%;
+    margin: auto;
     border-radius: 1rem;
+}
+
+/*====== PERSONAJES ===========*/
+.kellen {
+    margin-top: 2rem;
+    margin-bottom: 3rem;
+    padding: 1.5rem;
+
+    background-color: var(--color-tarjeta);
+    border-radius: 0.75rem;
+    box-shadow: 0 0.2rem 0.6rem rgb(57 53 47 / 10%);
 }
 
 /*========================
@@ -279,7 +300,6 @@ footer {
     margin-top: 0.5rem;
     aspect-ratio: 1 / 1;
     object-fit: cover;
-    border-radius: 1rem;
 }
 
 /*============ COMBATE ==============*/
@@ -309,7 +329,7 @@ footer {
     max-width: 100%;
     margin: 0.75rem auto 1rem;
     object-fit: contain;
-    border-radius: 1rem;
+    box-shadow: none;
 }
 
 /*============ INDICADORES DE VIDA ============*/
@@ -394,6 +414,118 @@ footer {
 
 #tituloResultado {
     color: var(--color-azul);
+}
+
+/*===========================================
+                PAGINA SESIONES
+=============================================*/
+
+.pagina-sesiones {
+    padding-top: 2rem;
+    padding-bottom: 3rem;
+}
+
+/* Introducción */
+
+.introduccion-sesiones {
+    max-width: 50rem;
+    margin: 0 auto 3rem;
+    text-align: center;
+}
+
+/* Partes de la campaña */
+
+.parte-campana {
+    margin-bottom: 3rem;
+    padding: 1.5rem;
+    background-color: var(--color-secundario);
+    border-radius: 0.5rem;
+}
+
+.titulo-parte {
+    margin-bottom: 2rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 0.15rem solid var(--color-dorado);
+    text-align: center;
+}
+
+/* Sesiones */
+
+.sesion {
+    margin-bottom: 2.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 0.1rem solid var(--color-dorado);
+}
+
+.sesion:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.titulo-sesion {
+    margin-bottom: 1rem;
+    color: var(--color-cobre);
+}
+
+/* Contenido de cada sesión */
+
+.contenido-sesion {
+    line-height: 1.7;
+}
+
+.contenido-sesion p {
+    margin-bottom: 1rem;
+}
+
+.contenido-sesion ul {
+    margin-bottom: 1rem;
+    padding-left: 1.5rem;
+}
+
+/*============================
+        MODAL GALERÍA
+=============================*/
+
+/* Fondo que cubre la página */
+.modal-backdrop.show {
+    opacity: 0.7;
+    backdrop-filter: blur(5px);
+}
+
+/* Contenedor del modal */
+#galeriaModal .modal-dialog {
+    max-height: 100vh;
+    margin: 1rem auto;
+}
+
+/* Tarjeta transparente */
+#galeriaModal .modal-content {
+    background-color: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+/* Encabezado */
+#galeriaModal .modal-header {
+    border: none;
+    color: var(--color-fondo);
+}
+
+/* Título */
+.modal-title, .galeriaArtista, .galeriaDescripcion {
+    color: var(--color-fondo);
+}
+
+/* Carrusel */
+#galeriaModal .carousel-inner {
+    max-height: calc(100vh - 7rem);
+}
+
+/* Imágenes */
+#galeriaModal .carousel-item img {
+    max-height: calc(100vh - 9rem);
+    width: 100%;
+    object-fit: contain;
 }
 
 /*===========================================
@@ -483,3 +615,23 @@ footer {
     }
 }
 
+/*======== PAGINA SESIONES =============*/
+/* Columnas en pantallas grandes */
+
+@media (min-width: 992px) {
+
+    .parte-campana {
+        padding: 2.5rem;
+    }
+
+    .contenido-sesion {
+        column-count: 2;
+        column-gap: 2.5rem;
+        column-rule: 0.05rem solid var(--color-dorado);
+    }
+
+    .contenido-sesion p,
+    .contenido-sesion ul {
+        break-inside: avoid;
+    }
+}

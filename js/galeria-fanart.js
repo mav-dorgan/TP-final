@@ -94,9 +94,11 @@ async function cargarGaleria() {
 
             const nombreArtista = document.createElement("h3");
             nombreArtista.textContent = ilustracion.nombre;
+            nombreArtista.classList.add ('galeriaArtista')
 
             const descripcion = document.createElement("p");
             descripcion.textContent = ilustracion.descripcion;
+            descripcion.classList.add ('galeriaDescripcion')
 
             datosArtista.appendChild(nombreArtista);
             datosArtista.appendChild(descripcion);

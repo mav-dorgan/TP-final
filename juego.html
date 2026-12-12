@@ -70,15 +70,38 @@
         <main class="container pagina-juego">
 
             <!--PRESENTACIÓN DEL JUEGO-->
-            <section id="presentacionJuego" class="mb-4 row">
-                <article id="introduccionJuego" class="col-12">
-                    <h1>Juego de Combate</h1>
-                    <p>¡Elegí entre 3 de los personajes de Celestia y pelea contra las monstruos que amenazan en tres niveles distintos!</p>
-                    <p>¡Utiliza habilidades especiales y gana objetos especiales para vencer a los enemigos!</p>
+            <section id="presentacionJuego" class="mb-4">
+                <div class="row g-4">
+                    <!--Texto de bienvenida-->
+                    <article id="introduccionJuego" class="col-12 col-lg-7">
+                        <h1>Juego de Combate</h1>
+                        <p class="lead">¡Elegí a uno de los 3 héroes de Celestia y enfrentá a los monstruos que la amenazan a lo largo de tres niveles!</p>
+                        <p>Usá habilidades especiales y ganá objetos para vencer a tus enemigos. Cada héroe tiene una ventaja y una complicación, así que elegí con cuidado.</p>
+                    </article>
 
+                    <!--Resumen de las reglas-->
+                    <aside class="col-12 col-lg-5">
+                        <div class="resumen-juego">
+                            <h2>Antes de empezar</h2>
+                            <dl class="mb-0">
+                                <dt>Tres héroes</dt>
+                                <dd>Vind, Cala e Itsuri. Cada uno con una habilidad especial distinta.</dd>
+                                <dt>Tres niveles</dt>
+                                <dd>En cada uno te espera un monstruo elegido al azar, más fuerte que el anterior.</dd>
+                                <dt>Recompensas</dt>
+                                <dd>Al ganar un combate elegís dos objetos o mejoras para seguir.</dd>
+                                <dt>Si caés</dt>
+                                <dd>Si tu vida llega a cero, la partida termina y empezás de nuevo.</dd>
+                            </dl>
+                        </div>
+                    </aside>
+                </div>
+
+                <!--Botones-->
+                <div class="acciones-intro">
                     <button type="button"
                     data-bs-toggle="collapse"
-                    data-bs-target="#reglasJuego" 
+                    data-bs-target="#reglasJuego"
                     aria-expanded="false"
                     aria-controls="reglasJuego"
                     class="btn btn-secondary">¿Cómo jugar?</button>
@@ -86,7 +109,8 @@
                     data-bs-target="#reglasJuego": señala qué elemento se va a desplegar.
                     aria-expanded="false": indica que inicialmente está cerrado.
                     aria-controls="reglasJuego": relaciona el botón con la sección que controla.-->
-                </article>
+                    <button type="button" class="btn btn-primary" id="btnSeleccionPj">¡Elegir personaje!</button>
+                </div>
 
                 <!--REGLAS DEL JUEGO-->
                 <!--esta sección se despliega al apretar el botón de '¿cómo jugar?'. El despliegue se realiza con la biblioteca JS de Bootstrap-->
@@ -125,10 +149,6 @@
                     <h3>Niveles y condiciones de victoria</h3>
                     <p>Para ganar la partida deberás superar los tres niveles y derrotar a todos sus enemigos. Si tus puntos de vida llegan a cero durante cualquiera de los combates, perderás la partida y deberás comenzar nuevamente desde el principio.</p>
                 </article>
-
-                <!-- BOTÓN PARA CONTINUAR A LA SELECCIÓN -->
-                <button type="button" class="btn btn-primary" id="btnSeleccionPj">Elegir personaje!</button>
-
             </section>
             <!--SECCIÓN DOS: SELECCIÓN DE PERSONAJE-->
             <!--Esta sección se muestra luego de tocar el botón 'Elegir personaje'-->
@@ -148,7 +168,7 @@
                             <div class="card-body">
                                 <h3 class="card-title">Vind, el guerrero</h3>
                                 <h4>Habilidad especial: golpe de viento</h4>
-                                <p>Realiza un dado de 6 caras extra a tu daño base (total: 5 + 2d6). El enemigo, a cambio, también realiza un dado extra de daño en su proximo turno.</p>
+                                <p>Realiza un dado de 6 caras extra a tu daño base (total: 5 + 2d6). El enemigo, a cambio, también realiza un dado extra de daño en su próximo turno.</p>
                                 
                             </div>
                         </button>
@@ -161,7 +181,7 @@
                             <img src="img/juego/personajes/cala.png" class="card-img-top" alt="Ilustración de la clérigo, Cala">
 
                             <div class="card-body">
-                                <h3 class="card-title">Cala, la clerigo</h3>
+                                <h3 class="card-title">Cala, la clérigo</h3>
                                 <h4>Habilidad especial: curación divina</h4>
                                 <p>Se cura la vida un total de 10 puntos + un dado de 6 caras (10 + 1d6). Pierdes la oportunidad de atacar cuando te curas.</p>
                             </div>
@@ -177,7 +197,7 @@
                             <div class="card-body">
                                 <h3 class="card-title">Itsuri, el mago</h3>
                                 <h4>Habilidad especial: escudo mágico</h4>
-                                <p>El daño recibido en el proximo golpe se reduce a la mitad. La habilidad se luego de 3 turnos.</p>
+                                <p>El daño recibido en el próximo golpe se reduce a la mitad. La habilidad se recarga luego de 3 turnos.</p>
                             </div>
                         </button>
                     </div>

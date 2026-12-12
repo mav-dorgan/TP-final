@@ -3,19 +3,27 @@
 =============================*/
 
 :root {
+    /* Colores base */
     --color-fondo: #F1EBDD;
     --color-secundario: #E2D7C2;
     --color-tarjeta: #F8F5ED;
+    --color-borde: #CBBB98;
 
     --color-dorado: #B58B48;
     --color-cobre: #A76545;
     --color-azul: #3c6375;
+    --color-azul-profundo: #1F3A47;
+    --color-oscuro: #2B2620;
 
     --color-texto: #39352F;
     --color-texto-secundario: #71695D;
 
     --color-boton-active: #c47c4c;
     --color-boton-hover: #8F5239;
+
+    /* Colores de error y éxito de Bootstrap, adaptados a la paleta */
+    --bs-danger-rgb: 155, 59, 46;
+    --bs-success-rgb: 47, 111, 104;
 
     --fuente-titulos: 'Cormorant Garamond', serif;
     --fuente-texto: 'DM Sans', sans-serif;
@@ -25,9 +33,20 @@
     ESTILOS GENERALES
 ==========================*/
 
+/* Fondo de pergamino. Cuatro capas (la primera de la lista queda arriba):
+   1) resplandor aguamarina arriba a la derecha
+   2) resplandor dorado abajo a la izquierda
+   3) viñeta color cobre en los bordes, como un papel envejecido
+   4) base vertical: más clara arriba, más oscura abajo */
 body {
     margin: 0;
     background-color: var(--color-fondo);
+    background-image:
+        radial-gradient(ellipse 60% 45% at 85% 0%, rgb(74 140 136 / 16%), transparent 70%),
+        radial-gradient(ellipse 55% 45% at 0% 100%, rgb(181 139 72 / 22%), transparent 30%),
+        radial-gradient(ellipse at center, transparent 50%, rgb(167 101 69 / 16%) 100%),
+        linear-gradient(180deg, #F8F3E6 0%, #F1EBDD 50%, #E8DCC3 100%);
+    background-attachment: fixed;
     color: var(--color-texto);
     font-family: var(--fuente-texto);
     line-height: 1.6;
@@ -50,21 +69,11 @@ h1, h2, h3, h4 {
     line-height: 1.2;
 }
 
-h1 {
-    font-size: 2.4rem;
-}
-
-h2 {
-    font-size: 2rem;
-}
-
-h3 {
-    font-size: 1.6rem;
-}
-
-h4 {
-    font-size: 1.2rem;
-}
+h1, h2 { color: var(--color-azul-profundo); }
+h1 { font-size: 2.4rem; letter-spacing: 0.01em; }
+h2 { font-size: 2rem; }
+h3 { font-size: 1.6rem; }
+h4 { font-size: 1.2rem; }
 
 p, li {
     color: var(--color-texto);
@@ -78,6 +87,38 @@ a:hover {
     color: var(--color-cobre);
 }
 
+main {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+}
+
+section {
+    margin-bottom: 3rem;
+}
+
+/* Títulos de sección: línea dorada y una estrella como marca propia.
+   "main > h2" cubre la página de personajes, cuyo título no está en un <section>. */
+section > h2,
+main > h2 {
+    margin-bottom: 1.5rem;
+    border-bottom: 0.1rem solid var(--color-dorado);
+    padding-bottom: 0.5rem;
+}
+
+section > h2::before,
+main > h2::before {
+    content: "✦";
+    margin-right: 0.6rem;
+    color: var(--color-dorado);
+    font-size: 0.6em;
+    vertical-align: middle;
+}
+
+img {
+    border-radius: 1rem;
+    box-shadow: 0 0.2rem 0.6rem rgb(57 53 47 / 10%);
+}
+
 .pagina-juego, .pagina-creditos {
     min-height: 85vh;
 }
@@ -88,6 +129,8 @@ a:hover {
 
 .navbar {
     background-color: var(--color-secundario);
+    border-bottom: 0.15rem solid var(--color-dorado);
+    box-shadow: 0 0.2rem 0.8rem rgb(57 53 47 / 12%);
 }
 
 .navbar-brand {
@@ -96,6 +139,14 @@ a:hover {
     font-size: 2rem;
     font-weight: 700;
     margin-left: 1rem;
+}
+
+.navbar-brand::before {
+    content: "✦";
+    margin-right: 0.6rem;
+    color: var(--color-dorado);
+    font-size: 0.6em;
+    vertical-align: middle;
 }
 
 .navbar-brand:hover,
@@ -110,36 +161,113 @@ a:hover {
 
 .nav-link:hover,
 .nav-link:focus,
-.nav-link.active {
+.nav-link.active,
+.nav-link.show {
     color: var(--color-cobre);
 }
 
+.navbar-toggler { border-color: var(--color-dorado); }
+.navbar-toggler:focus { box-shadow: 0 0 0 0.2rem rgb(181 139 72 / 40%); }
+
+/* Desplegables (Historia y Comunidad): reemplazan los estilos de Bootstrap */
+.dropdown-menu {
+    --bs-dropdown-bg: var(--color-tarjeta);
+    --bs-dropdown-border-color: var(--color-dorado);
+    --bs-dropdown-border-radius: 0.5rem;
+    --bs-dropdown-padding-y: 0.4rem;
+    --bs-dropdown-link-color: var(--color-texto);
+    --bs-dropdown-link-hover-color: var(--color-tarjeta);
+    --bs-dropdown-link-hover-bg: var(--color-cobre);
+    --bs-dropdown-link-active-color: var(--color-tarjeta);
+    --bs-dropdown-link-active-bg: var(--color-azul);
+    font-family: var(--fuente-texto);
+    box-shadow: 0 0.5rem 1.2rem rgb(57 53 47 / 18%);
+}
+
+.dropdown-item {
+    padding: 0.5rem 1.25rem;
+    font-weight: 600;
+}
+
+.dropdown-item:focus-visible {
+    outline: 2px solid var(--color-dorado);
+    outline-offset: -2px;
+}
+
 /*========================
-    ESTRUCTURA GENERAL
+    BOTONES
 ==========================*/
 
-main {
-    padding-top: 2rem;
-    padding-bottom: 2rem;
+.btn {
+    font-family: var(--fuente-texto);
+    font-weight: 600;
+    border-radius: 0.5rem;
+    margin-bottom: 0.5rem;
 }
 
-section {
-    margin-bottom: 3rem;
+/* Se deben reemplazar los colores predeterminados de Bootstrap para que no los pise.
+   El box-shadow inset agrega un filo dorado interior. */
+.btn-primary {
+    --bs-btn-color: var(--color-tarjeta);
+    --bs-btn-bg: var(--color-cobre);
+    --bs-btn-border-color: var(--color-cobre);
+
+    --bs-btn-hover-color: var(--color-tarjeta);
+    --bs-btn-hover-bg: var(--color-boton-hover);
+    --bs-btn-hover-border-color: var(--color-boton-hover);
+
+    --bs-btn-focus-shadow-rgb: 181, 139, 72;
+
+    --bs-btn-active-color: var(--color-tarjeta);
+    --bs-btn-active-bg: var(--color-boton-active);
+    --bs-btn-active-border-color: var(--color-boton-active);
+
+    --bs-btn-disabled-color: var(--color-tarjeta);
+    --bs-btn-disabled-bg: var(--color-cobre);
+    --bs-btn-disabled-border-color: var(--color-cobre);
+
+    box-shadow: inset 0 0 0 0.1rem rgb(217 184 120 / 55%);
 }
 
-section > h2 {
-    margin-bottom: 1.5rem;
-    border-bottom: 0.1rem solid var(--color-dorado);
-    padding-bottom: 0.5rem;
+.btn-secondary {
+    --bs-btn-color: var(--color-tarjeta);
+    --bs-btn-bg: var(--color-azul);
+    --bs-btn-border-color: var(--color-azul);
+
+    --bs-btn-hover-color: var(--color-tarjeta);
+    --bs-btn-hover-bg: #293E50;
+    --bs-btn-hover-border-color: #293E50;
+
+    --bs-btn-focus-shadow-rgb: 181, 139, 72;
+
+    --bs-btn-active-color: var(--color-tarjeta);
+    --bs-btn-active-bg: #293E50;
+    --bs-btn-active-border-color: #293E50;
+
+    --bs-btn-disabled-color: var(--color-tarjeta);
+    --bs-btn-disabled-bg: var(--color-azul);
+    --bs-btn-disabled-border-color: var(--color-azul);
+
+    box-shadow: inset 0 0 0 0.1rem rgb(217 184 120 / 55%);
 }
 
-img {
-    border-radius: 1rem;
-    box-shadow: 0 0.2rem 0.6rem rgb(57 53 47 / 10%);
+/* Foco al navegar con teclado */
+.btn:focus-visible {
+    outline: 2px solid var(--color-dorado);
+    outline-offset: 3px;
+}
+
+.btnRecompensa {
+    margin-left: 0.2rem;
+    margin-right: 0.2rem;
+}
+
+.btnSpotify {
+    margin: 0 1rem 0.5rem;
 }
 
 /*========================
-    TARJETAS Y PANELES
+    TARJETAS
 ==========================*/
 
 .card {
@@ -163,87 +291,112 @@ img {
     padding: 1.25rem;
 }
 
-.imgPersonaje {
-    display: block;
-    width: 80%;
-    margin: auto;
-    border-radius: 1rem;
-}
+/*========================
+    FORMULARIOS
+==========================*/
 
-/*====== PERSONAJES ===========*/
-.kellen {
-    margin-top: 2rem;
-    margin-bottom: 3rem;
+/* El formulario completo se ve como una hoja con marco doble */
+main form {
+    max-width: 42rem;
     padding: 1.5rem;
-
     background-color: var(--color-tarjeta);
+    border: 0.2rem double var(--color-dorado);
     border-radius: 0.75rem;
     box-shadow: 0 0.2rem 0.6rem rgb(57 53 47 / 10%);
 }
 
-/*========================
-    BOTONES
-==========================*/
+/* Las <section> dentro del form heredarían el margen grande de "section" */
+main form section {
+    margin-bottom: 1.25rem;
+}
 
-.btn {
-    font-family: var(--fuente-texto);
-    font-weight: 600;
+main form small {
+    color: var(--color-texto-secundario);
+}
+
+.form-label {
+    margin-bottom: 0.3rem;
+    color: var(--color-azul-profundo);
+    font-family: var(--fuente-titulos);
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.form-control,
+.form-select {
+    background-color: #FFFDF8;
+    border: 0.1rem solid var(--color-borde);
     border-radius: 0.5rem;
-    margin-bottom: 0.5rem;
+    color: var(--color-texto);
+    font-family: var(--fuente-texto);
 }
 
-/* Botones principales */
-/*Se debe reemplazar los colores predeterminados de Bootstrap para que no los pise*/
-.btn-primary {
-    --bs-btn-color: var(--color-tarjeta);
-    --bs-btn-bg: var(--color-cobre);
-    --bs-btn-border-color: var(--color-cobre);
-
-    --bs-btn-hover-color: var(--color-tarjeta);
-    --bs-btn-hover-bg: var(--color-boton-hover);
-    --bs-btn-hover-border-color: var(--color-boton-hover);
-
-    --bs-btn-focus-shadow-rgb: 181, 139, 72;
-
-    --bs-btn-active-color: var(--color-tarjeta);
-    --bs-btn-active-bg: var(--color-boton-active);
-    --bs-btn-active-border-color: var(--color-boton-active);
-
-    --bs-btn-disabled-color: var(--color-tarjeta);
-    --bs-btn-disabled-bg: var(--color-cobre);
-    --bs-btn-disabled-border-color: var(--color-cobre);
+.form-control::placeholder {
+    color: var(--color-texto-secundario);
+    font-style: italic;
+    opacity: 0.8;
 }
 
-/* Botones secundarios */
-.btn-secondary {
-    --bs-btn-color: var(--color-tarjeta);
-    --bs-btn-bg: var(--color-azul);
-    --bs-btn-border-color: var(--color-azul);
-
-    --bs-btn-hover-color: var(--color-tarjeta);
-    --bs-btn-hover-bg: #293E50;
-    --bs-btn-hover-border-color: #293E50;
-
-    --bs-btn-focus-shadow-rgb: 181, 139, 72;
-
-    --bs-btn-active-color: var(--color-tarjeta);
-    --bs-btn-active-bg: #293E50;
-    --bs-btn-active-border-color: #293E50;
-
-    --bs-btn-disabled-color: var(--color-tarjeta);
-    --bs-btn-disabled-bg: var(--color-azul);
-    --bs-btn-disabled-border-color: var(--color-azul);
+.form-control:focus,
+.form-select:focus {
+    background-color: #fff;
+    border-color: var(--color-dorado);
+    box-shadow: 0 0 0 0.2rem rgb(181 139 72 / 30%);
+    color: var(--color-texto);
 }
 
-/* Foco al navegar con teclado */
-.btn:focus-visible {
-    outline: 2px solid var(--color-dorado);
-    outline-offset: 3px;
+/* Botón "Seleccionar archivo" */
+.form-control::file-selector-button {
+    margin-right: 0.75rem;
+    padding: 0.4rem 0.9rem;
+    background-color: var(--color-azul);
+    border: none;
+    border-radius: 0.4rem;
+    color: var(--color-tarjeta);
+    font-weight: 600;
 }
 
-.btnRecompensa {
-    margin-left: 0.2rem;
-    margin-right: 0.2rem;
+.form-control:hover:not(:disabled):not([readonly])::file-selector-button {
+    background-color: var(--color-azul-profundo);
+}
+
+/* Casillas de personajes */
+fieldset {
+    margin-bottom: 1rem;
+    padding: 0.5rem 1.25rem 1rem;
+    border: 0.1rem solid var(--color-borde);
+    border-radius: 0.75rem;
+}
+
+legend {
+    float: none;
+    width: auto;
+    margin: 0;
+    padding: 0 0.5rem;
+    color: var(--color-azul-profundo);
+    font-family: var(--fuente-titulos);
+    font-size: 1.3rem;
+    font-weight: 700;
+}
+
+fieldset .form-check {
+    display: inline-block;
+    margin-right: 1.5rem;
+}
+
+.form-check-input {
+    background-color: #FFFDF8;
+    border-color: var(--color-cobre);
+}
+
+.form-check-input:checked {
+    background-color: var(--color-cobre);
+    border-color: var(--color-cobre);
+}
+
+.form-check-input:focus {
+    border-color: var(--color-dorado);
+    box-shadow: 0 0 0 0.2rem rgb(181 139 72 / 30%);
 }
 
 /*========================
@@ -251,210 +404,145 @@ img {
 ==========================*/
 
 footer {
-    background-color: var(--color-secundario);
-    border-top: 0.15rem solid var(--color-dorado);
-    color: var(--color-texto);
     padding: 1.5rem;
+    background-color: var(--color-azul-profundo);
+    border-top: 0.2rem solid var(--color-dorado);
     text-align: center;
+}
+
+footer p {
+    margin: 0;
+    color: var(--color-fondo);
 }
 
 /*============================
-        JUEGO DE COMBATE
+        PÁGINA DE INICIO
 =============================*/
 
-/*============ SELECCIÓN DE PERSONAJES Y RECOMPENSAS ============*/
-
-.personaje-card, .juego-card {
-    height: 90%;
-    margin:auto;
-    margin-top: 1rem;
-    margin-bottom: 1rem;
-    text-align: left;
-    cursor: pointer;
-    background-color: var(--color-tarjeta);
-    color: inherit;
-    transition: transform 0.3s ease,
-                opacity 0.3s ease,
-                border-color 0.3s ease;
-}
-
-/* Tarjetas que no fueron seleccionadas */
-.personaje-card.atenuado, .juego-card.atenuado  {
-    opacity: 0.45;
-}
-
-/* Tarjeta seleccionada */
-.personaje-card.seleccionado, .juego-card.seleccionado {
-    border: 2px solid var(--color-dorado);
-    transform: scale(1.02);
-}
-
-/* Indicador de foco para navegación con teclado */
-.personaje-card:focus-visible, .juego-card:focus-visible  {
-    outline: 3px solid var(--color-oscuro);
-    outline-offset: 3px;
-}
-
-.personaje-card:disabled, .juego-card:disabled {
-    cursor: not-allowed;
-}
-
-.personaje-card img {
-    width: 100%;
-    margin-top: 0.5rem;
-    aspect-ratio: 1 / 1;
-    object-fit: cover;
-}
-
-/*============ COMBATE ==============*/
-
-/*============ PANELES DEL JUGADOR Y DEL ENEMIGO ============*/
-
-#panelJugador,
-#panelEnemigo {
-    min-width: 0;
-    padding: 1.25rem;
-    text-align: center;
-}
-
-#panelJugador h3,
-#panelEnemigo h3 {
-    margin-bottom: 1rem;
-    color: var(--color-azul);
-}
-
-/* Las imágenes conservan su proporción y no se
-   agrandan más que el espacio disponible. */
-#imagenEnemigo,
-#imagenJugador {
-    display: block;
-    width: 9rem;
-    height: 9rem;
-    max-width: 100%;
-    margin: 0.75rem auto 1rem;
-    object-fit: contain;
-    box-shadow: none;
-}
-
-/*============ INDICADORES DE VIDA ============*/
-
-#vidaJugador,
-#vidaEnemigo {
-    display: inline-block;
-    margin: 0.5rem 0 0;
-    padding: 0.35rem 0.8rem;
-    background-color: var(--color-secundario);
-    border: 0.08rem solid var(--color-dorado);
-    border-radius: 2rem;
-    color: var(--color-texto);
+.portadaTitulo {
+    color: var(--color-azul-profundo);
+    font-family: var(--fuente-titulos);
+    font-size: clamp(2.8rem, 6vw, 4.5rem);
     font-weight: 700;
+    line-height: 1.05;
 }
 
-/*============ ACCIONES DEL JUGADOR ============*/
-
-#accionesJugador {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-    margin-top: 1.5rem;
-}
-
-#accionesJugador .btn {
-    width: 100%;
-}
-
-/*============ REGISTRO DEL COMBATE ============*/
-
-#registroCombate {
-    margin-top: 1.5rem;
-    padding: 1rem;
-    background-color: var(--color-secundario);
+.portadaTexto {
+    padding-left: 1rem;
     border-left: 0.25rem solid var(--color-dorado);
-    border-radius: 0.5rem;
 }
 
-#registroCombate h3,
-#registroCombate h4 {
+/* Las ilustraciones grandes (inicio y sesiones) llevan marco dorado */
+.imagenPrincipal,
+.pagina-sesiones > img {
+    padding: 0.4rem;
+    background-color: var(--color-tarjeta);
+    border: 0.1rem solid var(--color-dorado);
+    border-radius: 1rem;
+    box-shadow: 0 0.4rem 1rem rgb(57 53 47 / 18%);
+}
+
+/* Las tres preguntas del inicio */
+main > article.row > section > h2 {
+    font-size: 1.7rem;
+}
+
+/*============================
+        PÁGINA PERSONAJES
+=============================*/
+
+main > h2 + p {
+    max-width: 46rem;
+    margin-bottom: 2rem;
+}
+
+.imgPersonaje {
+    display: block;
+    width: 80%;
+    margin: auto;
+    padding: 0.3rem;
+    background-color: var(--color-fondo);
+    border: 0.15rem solid var(--color-dorado);
+    border-radius: 1rem;
+}
+
+/* Ficha del personaje (jugador, raza, edad...) como lista de datos */
+.card.h-100 .card-body ul,
+.kellen ul {
+    margin: 0 0 1rem;
+    padding: 0;
+    list-style: none;
+}
+
+.card.h-100 .card-body li,
+.kellen li {
+    padding: 0.3rem 0;
+    border-bottom: 0.06rem dotted var(--color-borde);
+}
+
+.card.h-100 .card-body li:last-child,
+.kellen li:last-child {
+    border-bottom: none;
+}
+
+.card.h-100 .card-body li strong,
+.kellen li strong {
     color: var(--color-azul);
 }
 
-#mensajesCombate {
-    margin-bottom: 0;
-    padding-left: 1.25rem;
-}
-
-#mensajesCombate li {
-    margin-bottom: 0.35rem;
-}
-
-#mensajesCombate li:last-child {
-    margin-bottom: 0;
-}
-
-/*============ OPCIONES RECOMPENSAS ==========*/
-
-/*============ RECOMPENSAS Y RESULTADO ============*/
-
-#zonaRecompensas,
-#resultadoJuego {
-    padding: 1.25rem;
-    background-color: var(--color-secundario);
-    border: 0.08rem solid var(--color-dorado);
+.kellen {
+    margin-top: 2rem;
+    margin-bottom: 3rem;
+    padding: 1.5rem;
+    background-color: var(--color-tarjeta);
+    border: 0.2rem double var(--color-dorado);
     border-radius: 0.75rem;
+    box-shadow: 0 0.2rem 0.6rem rgb(57 53 47 / 10%);
 }
 
-#opcionesRecompensas {
-    margin-top: 1rem;
+.kellen > h2 {
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 0.1rem solid var(--color-dorado);
 }
 
-.juego-card .card-img-top {
-    height: 12rem;
-    object-fit: contain;
-}
-
-#resultadoJuego {
-    text-align: center;
-}
-
-#tituloResultado {
-    color: var(--color-azul);
-}
-
-/*===========================================
-                PAGINA SESIONES
-=============================================*/
+/*============================
+        PÁGINA SESIONES
+=============================*/
 
 .pagina-sesiones {
     padding-top: 2rem;
     padding-bottom: 3rem;
 }
 
-/* Introducción */
-
-.introduccion-sesiones {
-    max-width: 50rem;
-    margin: 0 auto 3rem;
-    text-align: center;
-}
-
 /* Partes de la campaña */
-
 .parte-campana {
     margin-bottom: 3rem;
     padding: 1.5rem;
     background-color: var(--color-secundario);
+    border: 0.1rem solid var(--color-borde);
     border-radius: 0.5rem;
+    box-shadow: 0 0.2rem 0.6rem rgb(57 53 47 / 8%);
 }
 
 .titulo-parte {
     margin-bottom: 2rem;
     padding-bottom: 0.75rem;
     border-bottom: 0.15rem solid var(--color-dorado);
+    font-size: 2rem;
     text-align: center;
 }
 
-/* Sesiones */
+.titulo-parte::before,
+.titulo-parte::after {
+    content: "✦";
+    margin: 0 0.75rem;
+    color: var(--color-dorado);
+    font-size: 0.55em;
+    vertical-align: middle;
+}
 
+/* Sesiones */
 .sesion {
     margin-bottom: 2.5rem;
     padding-bottom: 1.5rem;
@@ -469,9 +557,8 @@ footer {
 .titulo-sesion {
     margin-bottom: 1rem;
     color: var(--color-cobre);
+    font-size: 1.7rem;
 }
-
-/* Contenido de cada sesión */
 
 .contenido-sesion {
     line-height: 1.7;
@@ -486,18 +573,75 @@ footer {
     padding-left: 1.5rem;
 }
 
+/* Letra capital al comenzar cada sesión, como en un manuscrito */
+.contenido-sesion > p:first-child::first-letter {
+    float: left;
+    padding: 0.2rem 0.5rem 0 0;
+    color: var(--color-cobre);
+    font-family: var(--fuente-titulos);
+    font-size: 3.4rem;
+    font-weight: 700;
+    line-height: 0.85;
+}
+
 /*============================
-        MODAL GALERÍA
+        GALERÍA DE ARTE
 =============================*/
+
+/* Introducción de la galería y del formulario */
+.introduccion-comunidad {
+    max-width: 46rem;
+    margin-bottom: 1.5rem;
+    padding: 1rem 1.5rem;
+    background-color: var(--color-secundario);
+    border-left: 0.25rem solid var(--color-dorado);
+    border-radius: 0.5rem;
+}
+
+.enlace-fanart {
+    color: var(--color-cobre);
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-color: var(--color-dorado);
+    text-decoration-thickness: 0.15rem;
+    text-underline-offset: 0.25rem;
+}
+
+.enlace-fanart:hover,
+.enlace-fanart:focus-visible {
+    color: var(--color-azul);
+    text-decoration-color: var(--color-azul);
+}
+
+#mensajeGaleria {
+    color: var(--color-texto-secundario);
+    font-style: italic;
+}
+
+/* Miniaturas: cada una dentro de un marco marfil */
+#contenedorGaleria .btn {
+    margin: 0;
+    border-radius: 0.75rem;
+    transition: border-color 0.3s ease, transform 0.3s ease;
+}
+
+#contenedorGaleria .btn:focus-visible {
+    outline: 3px solid var(--color-dorado);
+    outline-offset: 3px;
+}
 
 .galeriaMiniatura {
     display: block;
     aspect-ratio: 1/1;
     max-width: 100%;
-    margin: 0.75rem auto 1rem;
+    margin: 0;
+    border-radius: 0.5rem;
     object-fit: cover;
     box-shadow: none;
 }
+
+/*============ MODAL DE LA GALERÍA ============*/
+
 /* Fondo que cubre la página */
 .modal-backdrop.show {
     opacity: 0.9;
@@ -524,13 +668,19 @@ footer {
     color: var(--color-fondo);
 }
 
-/* Título */
-.modal-title, .galeriaArtista, .galeriaDescripcion {
+/* Título, nombre del artista y descripción */
+.modal-title,
+.galeriaArtista,
+.galeriaDescripcion {
     color: var(--color-fondo);
 }
 
-/* Carrusel */
+#galeriaModal .galeriaArtista,
+#galeriaModal .galeriaDescripcion {
+    text-align: center;
+}
 
+/* Carrusel */
 #galeriaModal .carousel-inner {
     width: 75%;
     max-height: 85vh;
@@ -545,17 +695,224 @@ footer {
     object-fit: contain;
 }
 
-#galeriaModal .galeriaArtista,
-#galeriaModal .galeriaDescripcion {
-    color: var(--color-fondo);
+/*============================
+        CRÉDITOS
+=============================*/
+
+.lista-creditos {
+    margin: 0 0 1rem;
+    padding: 0;
+    list-style: none;
     text-align: center;
+    font-weight: 600;
+}
+
+.lista-creditos li {
+    display: inline-block;
+    margin: 0 0.75rem;
+    color: var(--color-cobre);
+}
+
+/*============================
+        JUEGO DE COMBATE
+=============================*/
+
+/*============ PRESENTACIÓN ============*/
+
+#introduccionJuego h1 {
+    margin-bottom: 1rem;
+}
+
+#introduccionJuego p {
+    max-width: 38rem;
+}
+
+/* Panel "Antes de empezar": resume las reglas de un vistazo */
+.resumen-juego {
+    height: 100%;
+    margin: 0;
+    padding: 1.5rem;
+    background-color: var(--color-tarjeta);
+    border: 0.2rem double var(--color-dorado);
+    border-radius: 0.75rem;
+}
+
+.resumen-juego h2 {
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 0.1rem solid var(--color-dorado);
+    font-size: 1.6rem;
+}
+
+.resumen-juego dt {
+    color: var(--color-azul);
+    font-family: var(--fuente-titulos);
+    font-size: 1.3rem;
+    font-weight: 700;
+}
+
+.resumen-juego dd {
+    margin-bottom: 0.9rem;
+    color: var(--color-texto);
+}
+
+.resumen-juego dd:last-child {
+    margin-bottom: 0;
+}
+
+.acciones-intro {
+    margin-top: 1.5rem;
+}
+
+.acciones-intro .btn {
+    margin-right: 0.5rem;
+}
+
+/*============ SELECCIÓN DE PERSONAJES Y RECOMPENSAS ============*/
+
+.personaje-card,
+.juego-card {
+    height: 90%;
+    margin: 1rem auto;
+    text-align: left;
+    cursor: pointer;
+    background-color: var(--color-tarjeta);
+    color: inherit;
+    transition: transform 0.3s ease,
+                opacity 0.3s ease,
+                border-color 0.3s ease;
+}
+
+/* Tarjetas que no fueron seleccionadas */
+.personaje-card.atenuado,
+.juego-card.atenuado {
+    opacity: 0.45;
+}
+
+/* Tarjeta seleccionada */
+.personaje-card.seleccionado,
+.juego-card.seleccionado {
+    border: 2px solid var(--color-dorado);
+    transform: scale(1.02);
+}
+
+/* Indicador de foco para navegación con teclado */
+.personaje-card:focus-visible,
+.juego-card:focus-visible {
+    outline: 3px solid var(--color-oscuro);
+    outline-offset: 3px;
+}
+
+.personaje-card:disabled,
+.juego-card:disabled {
+    cursor: not-allowed;
+}
+
+.personaje-card img {
+    width: 100%;
+    margin-top: 0.5rem;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+}
+
+.juego-card .card-img-top {
+    height: 12rem;
+    object-fit: contain;
+}
+
+/*============ COMBATE ============*/
+
+/* Paneles del jugador y del enemigo */
+#panelJugador,
+#panelEnemigo {
+    min-width: 0;
+    padding: 1.25rem;
+    text-align: center;
+}
+
+#panelJugador h3,
+#panelEnemigo h3 {
+    margin-bottom: 1rem;
+    color: var(--color-azul);
+}
+
+/* Las imágenes conservan su proporción y no se
+   agrandan más que el espacio disponible. */
+#imagenEnemigo,
+#imagenJugador {
+    display: block;
+    width: 9rem;
+    height: 9rem;
+    max-width: 100%;
+    margin: 0.75rem auto 1rem;
+    object-fit: contain;
+    box-shadow: none;
+}
+
+/* Indicadores de vida */
+#vidaJugador,
+#vidaEnemigo {
+    display: inline-block;
+    margin: 0.5rem 0 0;
+    padding: 0.35rem 0.8rem;
+    background-color: var(--color-secundario);
+    border: 0.08rem solid var(--color-dorado);
+    border-radius: 2rem;
+    color: var(--color-texto);
+    font-weight: 700;
+}
+
+/* Acciones del jugador */
+#accionesJugador {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+}
+
+#accionesJugador .btn {
+    width: 100%;
+}
+
+/* Registro del combate */
+#registroCombate {
+    margin-top: 1.5rem;
+    padding: 1rem;
+    background-color: var(--color-secundario);
+    border-left: 0.25rem solid var(--color-dorado);
+    border-radius: 0.5rem;
+}
+
+#mensajeCombate {
+    margin-bottom: 0;
+    font-weight: 500;
+}
+
+/*============ RECOMPENSAS Y RESULTADO ============*/
+
+#zonaRecompensas,
+#resultadoJuego {
+    padding: 1.25rem;
+    background-color: var(--color-secundario);
+    border: 0.08rem solid var(--color-dorado);
+    border-radius: 0.75rem;
+}
+
+#opcionesRecompensas {
+    margin-top: 1rem;
+}
+
+#resultadoJuego {
+    text-align: center;
+}
+
+#tituloResultado {
+    color: var(--color-azul);
 }
 
 /*===========================================
     ADAPTACIÓN A PANTALLAS (MOBILE FIRST)
 =============================================*/
-
-/*============ ESTILOS GENERALES ==============*/
 
 /* Tablets y pantallas medianas */
 @media (min-width: 768px) {
@@ -564,50 +921,18 @@ footer {
         padding-bottom: 3rem;
     }
 
-    h1 {
-        font-size: 3rem;
-    }
+    h1 { font-size: 3rem; }
+    h2 { font-size: 2.3rem; }
 
-    h2 {
-        font-size: 2.3rem;
+    #panelJugador,
+    #panelEnemigo {
+        padding: 1.5rem;
     }
 
     #imagenEnemigo,
     #imagenJugador {
-    width: 12rem;
-    height: 12rem;
-    }
-
-    .juego-card .card-img-top {
+        width: 12rem;
         height: 12rem;
-    }
-}
-
-/* Escritorio */
-@media (min-width: 992px) {
-    main {
-        padding-top: 3.5rem;
-        padding-bottom: 3.5rem;
-    }
-}
-
-/* Efectos hover solo en dispositivos que realmente
-   cuentan con un puntero, para evitar comportamientos
-   incómodos en pantallas táctiles. */
-@media (hover: hover) {
-    .personaje-card:hover,
-    .juego-card:hover {
-        transform: scale(1.02);
-    }
-}
-
-/*============ JUEGO COMBATE ================*/
-
-/* Tablets y pantallas medianas */
-@media (min-width: 768px) {
-    #panelJugador,
-    #panelEnemigo {
-        padding: 1.5rem;
     }
 
     #accionesJugador {
@@ -632,17 +957,17 @@ footer {
 
 /* Escritorio */
 @media (min-width: 992px) {
+    main {
+        padding-top: 3.5rem;
+        padding-bottom: 3.5rem;
+    }
+
     #panelJugador,
     #panelEnemigo {
         padding: 2rem;
     }
-}
 
-/*======== PAGINA SESIONES =============*/
-/* Columnas en pantallas grandes */
-
-@media (min-width: 992px) {
-
+    /* Sesiones en dos columnas */
     .parte-campana {
         padding: 2.5rem;
     }
@@ -651,10 +976,31 @@ footer {
         column-count: 2;
         column-gap: 2.5rem;
         column-rule: 0.05rem solid var(--color-dorado);
+        text-align: justify;
+        hyphens: auto;
     }
 
     .contenido-sesion p,
     .contenido-sesion ul {
         break-inside: avoid;
     }
+}
+
+/* Efectos hover solo en dispositivos que realmente
+   cuentan con un puntero, para evitar comportamientos
+   incómodos en pantallas táctiles. */
+@media (hover: hover) {
+    .personaje-card:hover,
+    .juego-card:hover {
+        transform: scale(1.02);
+    }
+
+    #contenedorGaleria .btn:hover {
+        border-color: var(--color-cobre);
+        transform: translateY(-0.2rem);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
 }

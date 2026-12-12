@@ -40,7 +40,7 @@ botonEnviar.addEventListener("click", function () {
         errorGeneral.textContent = "";
 
         botonEnviar.type = "submit";
-        botonEnviar.textContent = "Enviar ilustración";
+        botonEnviar.textContent = "Publicar fanart";
     }
 });
 
@@ -114,7 +114,7 @@ formularioFanart.addEventListener ("submit", async function (evento) {
         nombreFanart.disabled = true;
         imagenFanart.disabled = true;
         descripcionFanart.disabled = true;
-        checkbox.disabled = true;
+        checkbox.forEach(function (casilla) { casilla.disabled = true; });
 
         //indico que el envío está en proceso
         botonEnviar.textContent = "Enviando...";
@@ -132,15 +132,19 @@ formularioFanart.addEventListener ("submit", async function (evento) {
         } finally {
             // Vuelvo a habilitar el botón cuando termina el intento
             botonEnviar.disabled = false;
+            nombreFanart.disabled = false;
+            imagenFanart.disabled = false;
+            descripcionFanart.disabled = false;
+            checkbox.forEach(function (casilla) { casilla.disabled = false; });
             mensajeCarga.textContent = "";
 
             //Si el envio fue exitoso cambio el boton para restartear el formulario, sino lo mantengo como esta
             if (envioExitoso) {
                 botonEnviar.type = "button";
-                botonEnviar.textContent = "Enviar otra ilustración";
+                botonEnviar.textContent = "Publicar otro fanart";
             } else {
                 botonEnviar.type = "submit";
-                botonEnviar.textContent = "Enviar ilustración";
+                botonEnviar.textContent = "Publicar fanart";
             }
         }
     }     

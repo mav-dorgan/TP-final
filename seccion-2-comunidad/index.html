@@ -71,8 +71,65 @@
         <main class="container">
             <section>
                 <h2>Galería de la comunidad</h2>
-                <p>Nuestra comunidad esta llena de grandes artistas con increíbles dibujos que queríamos destacar! Si tenes un dibujo para compartir podes subirlo desde <a href="formulario.html">aquí!</a> </p>
-                <p>Hace click en cualquiera de las imágenes para agrandarla y ver más información</p>
+                <div class="introduccion-comunidad">
+                    <p>Nuestra comunidad está llena de grandes artistas con increíbles dibujos que queríamos destacar! Si tenés un dibujo para compartir podés subirlo desde <a class="enlace-fanart" href="formulario.html">aquí</a>!</p>
+                    <p>Hacé click en cualquiera de las imágenes para agrandarla y ver más información.</p>
+                </div>
+
+                <!--Filtro por personaje: el boton despliega y cierra el panel (collapse de Bootstrap, igual que las reglas del juego).
+                Se pueden marcar varios y se muestran las ilustraciones de cualquiera de ellos-->
+                <button type="button" class="btn btn-secondary"
+                        id="btnFiltro"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#filtroGaleria"
+                        aria-expanded="false"
+                        aria-controls="filtroGaleria">Filtrar por personaje</button>
+
+                <div class="collapse" id="filtroGaleria">
+                    <div class="pt-3 pb-1"> <!--el padding evita que el margen del fieldset cause saltos al desplegar-->
+                <fieldset>
+                    <legend>Filtrar por personaje</legend>
+
+                        <div class="form-check">
+                            <input type="checkbox" class="form-check-input" name="filtroPersonajes" id="filtroCala" value="cala">
+                            <label for="filtroCala" class="form-check-label">Cala</label>
+                        </div>
+
+                        <div class="form-check">
+                            <input type="checkbox" class="form-check-input" name="filtroPersonajes" id="filtroItsuri" value="itsuri">
+                            <label for="filtroItsuri" class="form-check-label">Itsuri</label>
+                        </div>
+
+                        <div class="form-check">
+                            <input type="checkbox" class="form-check-input" name="filtroPersonajes" id="filtroJakho" value="jakho">
+                            <label for="filtroJakho" class="form-check-label">Jakho</label>
+                        </div>
+
+                        <div class="form-check">
+                            <input type="checkbox" class="form-check-input" name="filtroPersonajes" id="filtroKellen" value="kellen">
+                            <label for="filtroKellen" class="form-check-label">Kellen</label>
+                        </div>
+
+                        <div class="form-check">
+                            <input type="checkbox" class="form-check-input" name="filtroPersonajes" id="filtroNephir" value=nephir">
+                            <label for="filtroNephir" class="form-check-label">Nephir</label>
+                        </div>
+
+                        <div class="form-check">
+                            <input type="checkbox" class="form-check-input" name="filtroPersonajes" id="filtroValtail" value="valtail">
+                            <label for="filtroValtail" class="form-check-label">Valtail</label>
+                        </div>
+
+                        <div class="form-check">
+                            <input type="checkbox" class="form-check-input" name="filtroPersonajes" id="filtroVind" value="vind">
+                            <label for="filtroVind" class="form-check-label">Vind</label>
+                        </div>
+
+                    <button type="button" class="btn btn-secondary mt-2" id="btnLimpiarFiltro">Mostrar todas</button>
+                </fieldset>
+                    </div>
+                </div>
+
                 <p id="mensajeGaleria" role="status" aria-live="polite">
                     Cargando ilustraciones...
                 </p>
@@ -135,7 +192,7 @@
                     
                 </div>
             </article>
-
+            </div><!-- cierre de #galeriaModal -->
         </main>
 
         <footer>

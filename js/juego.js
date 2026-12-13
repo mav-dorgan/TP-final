@@ -126,6 +126,11 @@ let recompensasElegidas = [];
 let pocionFuerzaActiva = false;
 let pocionInvisibilidadActiva = false;
 
+//Lleva la vista hacia el principio de la página cada vez que cambia la sección visible
+function irAlInicio() {
+    window.scrollTo({ top: 0 });
+}
+
 /*=========================== 
       SECCION PERSONAJES
 ==============================*/
@@ -142,6 +147,7 @@ seleccionPersonaje.hidden = true;
 btnSeleccionPj.addEventListener ('click', function (){
     presentacion.hidden = true;
     seleccionPersonaje.hidden = false;
+    irAlInicio ();
 })
 
 // ========= SELECCIÓN DE PERSONAJE ============
@@ -211,6 +217,42 @@ const nombreEnemigo = document.querySelector('#nombreEnemigo');
 const vidaEnemigo = document.querySelector('#vidaEnemigo');
 const imgEnemigo = document.querySelector("#imagenEnemigo");
 
+// Texto que ocupa el lugar de los datos del enemigo mientras se cargan
+const textoEstadoEnemigo = document.createElement('p');
+textoEstadoEnemigo.setAttribute('role', 'status');
+textoEstadoEnemigo.hidden = true;
+imgEnemigo.insertAdjacentElement('afterend', textoEstadoEnemigo);
+
+// Línea "Vida: ..." del enemigo (el <p> que contiene al <span>)
+const lineaVidaEnemigo = vidaEnemigo.parentElement;
+
+// Oculto nombre, imagen y vida del enemigo anterior y aviso que se está cargando uno nuevo
+function mostrarCargandoEnemigo() {
+    imgEnemigo.onload = null;
+    imgEnemigo.onerror = null;
+    imgEnemigo.removeAttribute('src');
+    imgEnemigo.alt = '';
+
+    nombreEnemigo.hidden = true;
+    imgEnemigo.hidden = true;
+    lineaVidaEnemigo.hidden = true;
+
+    textoEstadoEnemigo.textContent = 'Cargando enemigo...';
+    textoEstadoEnemigo.hidden = false;
+}
+
+// Muestro el nombre y la vida del enemigo nuevo (su imagen puede seguir cargándose)
+function mostrarDatosEnemigo() {
+    nombreEnemigo.hidden = false;
+    lineaVidaEnemigo.hidden = false;
+}
+
+// Muestro la imagen y saco el aviso
+function ocultarCargandoImagen() {
+    textoEstadoEnemigo.hidden = true;
+    imgEnemigo.hidden = false;
+}
+
 //botones del combate
 const ataqueBasico = document.querySelector('#ataqueBasico');
 const habilidadEspecial = document.querySelector('#habilidadEspecial');
@@ -233,6 +275,7 @@ btnComenzar.addEventListener ('click', async function (){
     seleccionPersonaje.hidden = true;
     zonaCombate.hidden = false;
     
+    irAlInicio ();
 
     //muestro el nombre y la vida inicial del jugador
     nombreJugador.innerHTML = datosJugador.nombre;
@@ -257,6 +300,7 @@ btnComenzar.addEventListener ('click', async function (){
             'No se pudo cargar el enemigo. Intentá comenzar nuevamente.';
 
         console.error('Error al cargar el enemigo:', error);
+        textoEstadoEnemigo.textContent = 'No se pudo cargar el enemigo.';
     }
 
 })
@@ -266,6 +310,9 @@ btnComenzar.addEventListener ('click', async function (){
 ==============================*/
 
 async function cargarEnemigo() {
+
+    // Saco los datos del enemigo anterior hasta que lleguen los del nuevo
+    mostrarCargandoEnemigo();
 
     ataqueBasico.disabled = true;
     ataqueBasico.disabled = true;
@@ -323,12 +370,22 @@ async function cargarEnemigo() {
 
     // Muestro la imagen del enemigo si la API la proporciona
     if (enemigoActual.image) {
+        // Los controladores se definen antes de asignar el src para no perder el evento
+        textoEstadoEnemigo.textContent = 'Cargando imagen...';
+        imgEnemigo.onload = ocultarCargandoImagen;
+
+        imgEnemigo.onerror = function () {
+            imgEnemigo.hidden = true;
+            textoEstadoEnemigo.textContent = 'No se pudo cargar la imagen.';
+        };
+
         imgEnemigo.src = `https://www.dnd5eapi.co${enemigoActual.image}`;
         imgEnemigo.alt = `Imagen de ${enemigoActual.name}`;
     } else {
         // Si no hay imagen, evito que quede una imagen rota
         imgEnemigo.removeAttribute("src");
         imgEnemigo.alt = `No hay imagen disponible para ${enemigoActual.name}`;
+        ocultarCargandoImagen();
     }
 
     // Guardo y muestro los datos del enemigo en el HTML
@@ -343,6 +400,7 @@ async function cargarEnemigo() {
     // Muestro los datos del enemigo en el HTML
     nombreEnemigo.textContent = enemigoActual.name;
     vidaEnemigo.textContent = vidaActualEnemigo;
+    mostrarDatosEnemigo();
 
     // Muestro un mensaje inicial
     mensajeCombate.textContent =
@@ -367,6 +425,7 @@ function comprobarEnemigoDerrotado () {
 if (vidaActualEnemigo === 0) {
     zonaRecompensas.hidden = false;
     zonaCombate.hidden = true;
+    irAlInicio ();
 
     // Si derrotaste al enemigo del nivel 3, termina la partida
     if (nivelActual === 3) {
@@ -388,6 +447,7 @@ function comprobarJugadorDerrotado () {
 if (vidaActualJugador === 0) {
     zonaCombate.hidden = true;
     resultadoJuego.hidden = false;
+    irAlInicio ();
 
     //si el jugador es derrotado se pasa a la pantalla final con un mensaje de volver a intentar
     document.querySelector('#tituloResultado').innerHTML =
@@ -827,6 +887,7 @@ function avanzarNivel () {
 
     zonaRecompensas.hidden = true;
     zonaCombate.hidden = false;
+    irAlInicio ();
 
     mensajeCombate.textContent = 'Buscando enemigo...';
 
@@ -836,6 +897,7 @@ function avanzarNivel () {
             'No se pudo cargar el enemigo. Intentá continuar nuevamente.';
 
         console.error('Error al cargar el enemigo:', error);
+        textoEstadoEnemigo.textContent = 'No se pudo cargar el enemigo.';
     });
 }
 
@@ -929,4 +991,5 @@ function reiniciarJuego () {
     zonaCombate.hidden = true;
     zonaRecompensas.hidden = true;
     resultadoJuego.hidden = true;
+    irAlInicio ();
 }

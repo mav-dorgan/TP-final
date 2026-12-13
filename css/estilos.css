@@ -131,12 +131,13 @@ img {
     background-color: var(--color-secundario);
     border-bottom: 0.15rem solid var(--color-dorado);
     box-shadow: 0 0.2rem 0.8rem rgb(57 53 47 / 12%);
+    padding-right: 0.5rem;
 }
 
 .navbar-brand {
     color: var(--color-texto);
     font-family: var(--fuente-titulos);
-    font-size: 2rem;
+    font-size: 1.5rem;
     font-weight: 700;
     margin-left: 1rem;
 }
@@ -685,6 +686,7 @@ main > h2 + p {
     width: 75%;
     max-height: 85vh;
     overflow-y: auto;
+    margin:auto;
 }
 
 #galeriaModal .carousel-item img {
@@ -725,6 +727,16 @@ main > h2 + p {
 
 #introduccionJuego p {
     max-width: 38rem;
+}
+
+
+.imagenJuego {
+    display: block;
+    width: 60%;
+    padding: 0.3rem;
+    background-color: var(--color-fondo);
+    border: 0.15rem solid var(--color-dorado);
+    border-radius: 1rem;
 }
 
 /* Panel "Antes de empezar": resume las reglas de un vistazo */
@@ -772,8 +784,8 @@ main > h2 + p {
 
 .personaje-card,
 .juego-card {
-    height: 90%;
-    margin: 1rem auto;
+    height: 100%;
+    margin: 0;
     text-align: left;
     cursor: pointer;
     background-color: var(--color-tarjeta);
@@ -818,6 +830,42 @@ main > h2 + p {
 .juego-card .card-img-top {
     height: 12rem;
     object-fit: contain;
+}
+
+/* Contenido de la tarjeta: el card-body y el card-title ya traen su propio
+   relleno (pensado para la página de personajes). Acá se reduce para que el
+   nombre quede cerca de la imagen y separado del texto que sigue. */
+.personaje-card .card-body,
+.juego-card .card-body {
+    padding: 1rem 0.25rem 0.25rem;
+}
+
+.personaje-card .card-title,
+.juego-card .card-title {
+    margin-bottom: 0.25rem;
+    padding: 0;
+}
+
+.personaje-card h4,
+.juego-card h4 {
+    margin-bottom: 0.6rem;
+    color: var(--color-cobre);
+    font-size: 1.15rem;
+}
+
+.personaje-card p,
+.juego-card p {
+    margin-bottom: 0;
+}
+
+/* Separación entre tarjetas: la define solo el espacio de la grilla */
+#seleccionPersonaje .row,
+#opcionesRecompensas {
+    --bs-gutter-y: 1rem;
+}
+
+#comenzarJuego {
+    margin-top: 1.5rem;
 }
 
 /*============ COMBATE ============*/
@@ -924,6 +972,8 @@ main > h2 + p {
     h1 { font-size: 3rem; }
     h2 { font-size: 2.3rem; }
 
+    .navbar-brand {font-size: 2rem;}
+
     #panelJugador,
     #panelEnemigo {
         padding: 1.5rem;
@@ -957,6 +1007,7 @@ main > h2 + p {
 
 /* Escritorio */
 @media (min-width: 992px) {
+    
     main {
         padding-top: 3.5rem;
         padding-bottom: 3.5rem;

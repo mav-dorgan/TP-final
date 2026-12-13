@@ -39,4 +39,4 @@ Se utilizaron **ChatGPT y Claude** como herramientas de apoyo para desarrollar f
 https://docs.google.com/document/d/1UDVbpm4vrZkVCZzJUBu1RAxzRMgS8AqwjB30PSxbNDQ/edit?usp=sharing
 
 ## Material de apoyo para la presentación
-https://docs.google.com/presentation/d/1fy9SdYWkK-rVVdJTO0YL4vcpKIPT6YaK-aHcULDueUY/edit?usp=sharing
+https://docs.google.com/presentation/d/1lLv1x51p0RJuCFRNcQDyYrVqNZxMKF6-/edit?usp=drive_link&ouid=115919902707875472215&rtpof=true&sd=true

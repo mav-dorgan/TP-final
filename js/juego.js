@@ -228,6 +228,7 @@ const lineaVidaEnemigo = vidaEnemigo.parentElement;
 
 // Oculto nombre, imagen y vida del enemigo anterior y aviso que se está cargando uno nuevo
 function mostrarCargandoEnemigo() {
+    quitarEfectos();
     imgEnemigo.onload = null;
     imgEnemigo.onerror = null;
     imgEnemigo.removeAttribute('src');
@@ -252,6 +253,41 @@ function ocultarCargandoImagen() {
     textoEstadoEnemigo.hidden = true;
     imgEnemigo.hidden = false;
 }
+
+// Efectos sobre las imágenes del combate (daño y curación)
+function animarEfecto(imagen, clase) {
+    // Si todavía tenía alguna clase de efecto, la saco y fuerzo al navegador a
+    // recalcular el estilo para que la animación pueda reiniciarse
+    imagen.classList.remove('recibe-dano', 'recibe-curacion');
+    void imagen.offsetWidth;
+
+    imagen.classList.add(clase);
+}
+
+// Sacudida con destello rojo: se usa en la imagen que recibe un golpe
+function animarDaño(imagen) {
+    animarEfecto(imagen, 'recibe-dano');
+}
+
+// Destello aguamarina: se usa en la imagen del jugador cuando se cura
+function animarCuracion(imagen) {
+    animarEfecto(imagen, 'recibe-curacion');
+}
+
+// Saco los efectos que hayan quedado pendientes en ambas imágenes. Si la sección se oculta
+// en medio de una animación (por ejemplo, con el golpe final), el navegador no la termina
+// y la clase queda puesta: al volver a mostrar la imagen, el efecto se reproduciría de golpe.
+function quitarEfectos() {
+    imgEnemigo.classList.remove('recibe-dano', 'recibe-curacion');
+    imgJugador.classList.remove('recibe-dano', 'recibe-curacion');
+}
+
+// Cuando la animación termina saco la clase, así se puede repetir
+[imgEnemigo, imgJugador].forEach(function (imagen) {
+    imagen.addEventListener('animationend', function () {
+        imagen.classList.remove('recibe-dano', 'recibe-curacion');
+    });
+});
 
 //botones del combate
 const ataqueBasico = document.querySelector('#ataqueBasico');
@@ -497,6 +533,7 @@ ataqueBasico.addEventListener('click', function () {
 
     //Actualizo la vida que se ve en pantalla y muestro el mensaje con la acción
     vidaEnemigo.innerHTML = vidaActualEnemigo;
+    animarDaño(imgEnemigo);
 
     mensajeCombate.innerHTML = `Sacaste ${resultadoDado} en el dado. ¡Hiciste ${daño} puntos de daño!`
 
@@ -525,6 +562,7 @@ habilidadEspecial.addEventListener ('click', function () {
             }
 
             vidaEnemigo.innerHTML = vidaActualEnemigo;
+            animarDaño(imgEnemigo);
 
             // El dado extra se aplicará al próximo ataque del enemigo
             dadoExtraEnemigo = true;
@@ -550,6 +588,7 @@ habilidadEspecial.addEventListener ('click', function () {
             }
 
             vidaJugador.innerHTML = vidaActualJugador;
+            animarCuracion(imgJugador);
 
             mensajeCombate.innerHTML =
             `¡Curación divina! Sacaste ${resultadoDado} en el dado, recuperas ${curacion} puntos de vida.`;
@@ -622,6 +661,7 @@ function usarObjeto(indiceObjeto) {
         case 'pocionVida':
             vidaActualJugador = vidaMaximaJugador;
             vidaJugador.textContent = vidaActualJugador;
+            animarCuracion(imgJugador);
 
             mensajeCombate.textContent =
                 'Usaste la poción de vida y recuperaste toda tu vida.';
@@ -736,6 +776,11 @@ function atacarJugador () {
     }
 
     vidaJugador.innerHTML = vidaActualJugador;
+
+    // Solo se sacude si realmente recibió daño (con la invisibilidad no)
+    if (daño > 0) {
+        animarDaño(imgJugador);
+    }
 
     mensajeCombate.innerHTML =
     `El enemigo te atacó e hizo ${daño} puntos de daño.`;

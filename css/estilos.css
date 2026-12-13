@@ -897,6 +897,43 @@ main > h2 + p {
     box-shadow: none;
 }
 
+/* Animación de daño: sacudida horizontal con un destello rojo.
+   JavaScript agrega la clase .recibe-dano a la imagen que recibe el golpe. */
+@keyframes recibir-dano {
+    0%, 100% {
+        transform: translateX(0);
+        filter: none;
+    }
+    20% {
+        transform: translateX(-0.5rem);
+        filter: drop-shadow(0 0 0.6rem rgb(155 59 46 / 90%)) brightness(1.2);
+    }
+    40% { transform: translateX(0.5rem); }
+    60% { transform: translateX(-0.35rem); }
+    80% { transform: translateX(0.35rem); }
+}
+
+.recibe-dano {
+    animation: recibir-dano 0.4s ease;
+}
+
+/* Animación de curación: la imagen "late" con un destello aguamarina.
+   JavaScript agrega la clase .recibe-curacion al curarse el jugador. */
+@keyframes recibir-curacion {
+    0%, 100% {
+        transform: scale(1);
+        filter: none;
+    }
+    40% {
+        transform: scale(1.06);
+        filter: drop-shadow(0 0 0.8rem rgb(74 160 150 / 95%)) brightness(1.15);
+    }
+}
+
+.recibe-curacion {
+    animation: recibir-curacion 0.6s ease;
+}
+
 /* Indicadores de vida */
 #vidaJugador,
 #vidaEnemigo {
@@ -1054,4 +1091,6 @@ main > h2 + p {
 
 @media (prefers-reduced-motion: reduce) {
     * { transition: none !important; }
+    .recibe-dano { animation: none; }
+    .recibe-curacion { animation: none; }
 }
